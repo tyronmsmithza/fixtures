@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0c1018">
+<meta name="theme-color" content="#0a0d14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fixtures">
@@ -13,190 +13,200 @@
 <title>Fixtures Terminal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0c1018;
-    --ink-2:#12182a;
-    --panel:#151c31;
-    --panel-2:#1a2338;
-    --line:#26304b;
-    --line-soft:#1e2740;
-    --text:#eef2fb;
-    --muted:#8a97b4;
-    --muted-2:#5f6d8c;
-    --gold:#e8b04b;
-    --gold-dim:#a9843a;
-    --live:#4ee39a;
+    --bg:#0a0d14;
+    --bg-2:#0e121c;
+    --card:#131926;
+    --card-2:#182031;
+    --line:#222b3e;
+    --line-soft:#1a2132;
+    --text:#f1f4fa;
+    --muted:#93a0b8;
+    --muted-2:#5d6a83;
+    --gold:#f0b54a;
+    --gold-soft:rgba(240,181,74,.14);
+    --live:#3fe39a;
+    --live-soft:rgba(63,227,154,.14);
     /* sport accents */
-    --c-rugby:#3fb98f;
-    --c-cricket:#5fa8ff;
-    --c-f1:#ff5d5d;
-    --c-motogp:#c97dff;
-    --c-cycling:#ffd24a;
-    --c-football:#7bd44b;
-    --c-golf:#e79a5a;
-    --c-olympics:#61d0e6;
-    --c-worlds:#f072b6;
-    --c-tennis:#c2e83a;
-    --radius:14px;
+    --c-rugby:#34c48f;
+    --c-cricket:#5aa9ff;
+    --c-f1:#ff5a5f;
+    --c-motogp:#b77cff;
+    --c-cycling:#ffd23f;
+    --c-football:#84d94f;
+    --c-golf:#f0a060;
+    --c-olympics:#4fd1e8;
+    --c-worlds:#ff6fb5;
+    --c-tennis:#c8ea3d;
+    --r:18px;
+    --r-sm:12px;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
   }
-  *{box-sizing:border-box}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
   body{
-    margin:0;
-    background:
-      radial-gradient(1100px 600px at 82% -8%, rgba(232,176,75,.10), transparent 60%),
-      radial-gradient(900px 500px at 0% 0%, rgba(95,168,255,.06), transparent 55%),
-      var(--ink);
-    color:var(--text);
-    font-family:"IBM Plex Sans",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    line-height:1.5;
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.45;
+    padding-bottom:env(safe-area-inset-bottom);
   }
-  .wrap{max-width:1100px;margin:0 auto;padding:26px 20px 80px}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px 56px}
 
-  /* ---- Top bar ---- */
-  .topbar{
-    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
-    padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap;
+  /* ---- App bar (sticky) ---- */
+  .appbar{
+    position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(env(safe-area-inset-top) + 12px) 16px 0;
+    background:rgba(10,13,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
   }
-  .brand{display:flex;flex-direction:column;gap:2px}
-  .brand .eyebrow{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.32em;
-    text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;
+  .ab-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{display:flex;align-items:center;gap:11px;min-width:0}
+  .mark{
+    width:38px;height:38px;border-radius:11px;flex:0 0 38px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#f6c868,#d9962c);color:#1a1205;
+    font-family:var(--display);font-weight:700;font-size:21px;box-shadow:0 6px 18px rgba(240,181,74,.25);
   }
-  .brand h1{
-    font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(28px,5vw,44px);
-    margin:2px 0 0;letter-spacing:-.02em;line-height:1;
-  }
-  .brand .sub{color:var(--muted);font-size:13.5px;margin-top:6px;max-width:44ch}
-  .clockbox{text-align:right;font-family:"IBM Plex Mono",monospace}
-  .clockbox .lbl{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted-2)}
-  .clockbox .clk{font-size:26px;font-weight:600;color:var(--text);letter-spacing:.02em;line-height:1.1}
-  .clockbox .tz{font-size:11px;color:var(--gold-dim);letter-spacing:.16em}
-  .pulse{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 rgba(78,227,154,.6);animation:pulse 2s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(78,227,154,.5)}70%{box-shadow:0 0 0 7px rgba(78,227,154,0)}100%{box-shadow:0 0 0 0 rgba(78,227,154,0)}}
+  .logo .ttl{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.05}
+  .logo .st{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
+  .clk{text-align:right;line-height:1.1}
+  .clk b{display:block;font-family:var(--mono);font-weight:600;font-size:19px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .clk span{font-size:10.5px;color:var(--muted-2);letter-spacing:.14em;text-transform:uppercase}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--live);flex:0 0 7px;animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,227,154,.55)}70%{box-shadow:0 0 0 7px rgba(63,227,154,0)}100%{box-shadow:0 0 0 0 rgba(63,227,154,0)}}
 
-  /* ---- Next up hero ---- */
-  .hero{
-    margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);
-    background:linear-gradient(180deg,var(--panel),var(--ink-2));
-    padding:22px 24px;position:relative;overflow:hidden;
+  /* filter chips: one horizontally scrolling row */
+  .filters{
+    display:flex;gap:8px;overflow-x:auto;padding:12px 16px 12px;margin:0 -16px;
+    scrollbar-width:none;scroll-snap-type:x proximity;
+    mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 24px),transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 24px),transparent);
   }
-  .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
-  .hero .htag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted-2);display:flex;align-items:center;gap:9px}
-  .hero .htag b{color:var(--gold);font-weight:600}
-  .hero-main{display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap;margin-top:8px}
-  .hero-l{min-width:260px;flex:1}
-  .hero .comp{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.06em;margin-bottom:3px}
-  .hero .title{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.01em;line-height:1.08}
-  .hero .meta{color:var(--muted);font-size:13.5px;margin-top:9px;display:flex;gap:16px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace}
-  .hero .meta span{display:inline-flex;align-items:center;gap:6px}
-  .cd{font-family:"IBM Plex Mono",monospace;text-align:right}
-  .cd .units{display:flex;gap:10px}
-  .cd .u{min-width:58px;text-align:center}
-  .cd .u b{display:block;font-size:34px;font-weight:600;color:var(--gold);line-height:1}
-  .cd .u span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
-  .cd.livecd .u b{color:var(--live)}
-
-  /* ---- Filters ---- */
-  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 4px}
+  .filters::-webkit-scrollbar{display:none}
   .chip{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;
-    padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;
-    color:var(--muted);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px;
+    flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;gap:7px;
+    padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+    color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s,color .15s;
   }
-  .chip:hover{border-color:var(--gold-dim);color:var(--text)}
-  .chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
-  .chip.active{background:var(--panel-2);color:var(--text);border-color:var(--gold)}
-  .chip .n{color:var(--muted-2);font-size:11px}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted))}
+  .chip .n{font-family:var(--mono);font-size:11px;color:var(--muted-2)}
+  .chip.active{color:#0a0d14;background:var(--c,var(--gold));border-color:transparent}
+  .chip.active .n{color:rgba(10,13,20,.6)}
+  .chip.active .dot{background:#0a0d14}
 
-  .note{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted-2);margin:14px 2px 20px;letter-spacing:.02em}
-
-  /* ---- Month groups ---- */
-  .month{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:26px 2px 12px;display:flex;align-items:center;gap:12px}
-  .month::after{content:"";flex:1;height:1px;background:var(--line-soft)}
-
-  /* ---- Fixture rows ---- */
-  .row{
-    display:flex;align-items:stretch;gap:0;border:1px solid var(--line-soft);border-radius:12px;
-    background:var(--panel);margin-bottom:9px;overflow:hidden;transition:.15s;
+  /* ---- Hero ---- */
+  .hero{
+    --sc:var(--gold);
+    margin-top:16px;border-radius:var(--r);padding:20px 20px 18px;position:relative;overflow:hidden;
+    border:1px solid color-mix(in srgb,var(--sc) 32%,var(--line));
+    background:
+      radial-gradient(130% 120% at 100% 0%,color-mix(in srgb,var(--sc) 24%,transparent),transparent 62%),
+      linear-gradient(180deg,var(--card-2),var(--card));
   }
-  .row:hover{border-color:var(--line);background:var(--panel-2)}
-  .row .accent{width:4px;flex:0 0 4px;background:var(--muted)}
-  .row .body{flex:1;display:flex;align-items:center;gap:16px;padding:14px 16px;flex-wrap:wrap}
-  .rl{flex:1;min-width:200px}
-  .rl .comp{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:8px}
-  .rl .comp .tag{color:var(--ink);padding:1px 7px;border-radius:4px;font-weight:600;font-size:10px;letter-spacing:.08em}
-  .rl .name{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:17px;margin-top:3px;letter-spacing:-.01em}
-  .rl .venue{color:var(--muted-2);font-size:12.5px;margin-top:2px}
-  .rd{font-family:"IBM Plex Mono",monospace;text-align:right;min-width:120px}
-  .rd .date{font-size:14px;font-weight:500;color:var(--text)}
-  .rd .time{font-size:12.5px;color:var(--gold);margin-top:1px}
-  .rd .time.tbc{color:var(--muted-2)}
-  .rcd{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:500;color:var(--muted);min-width:104px;text-align:right;white-space:nowrap}
-  .rcd.soon{color:var(--gold)}
-  .rcd.live{color:var(--live)}
-  .exp-btn{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);
-    border:1px solid var(--line);background:transparent;border-radius:7px;padding:6px 10px;cursor:pointer;transition:.15s;white-space:nowrap;
-  }
-  .exp-btn:hover{border-color:var(--gold-dim);color:var(--text)}
-  .exp-btn .car{display:inline-block;transition:transform .2s;margin-left:4px}
-  .row.open .exp-btn .car{transform:rotate(180deg)}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .eyebrow .sp{color:var(--sc)}
+  .hero .comp{font-size:13px;color:var(--muted);margin-top:12px}
+  .hero .title{font-family:var(--display);font-weight:700;font-size:clamp(24px,6.4vw,34px);letter-spacing:-.02em;line-height:1.08;margin-top:3px}
+  .hero .stage{font-size:13px;color:var(--sc);margin-top:7px;font-weight:500}
+  .hero .meta{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:13px;color:var(--muted)}
+  .hero .meta span{display:flex;gap:8px;align-items:flex-start}
+  .hero .meta i{font-style:normal;color:var(--muted-2);width:14px;flex:0 0 14px;text-align:center}
+  .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .cd .u{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:var(--r-sm);padding:10px 0 8px;text-align:center}
+  .cd .u b{display:block;font-family:var(--mono);font-weight:700;font-size:26px;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
+  .cd .u span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .cd.live{display:flex}
+  .cd.live .u{flex:1;background:var(--live-soft);border-color:rgba(63,227,154,.25)}
+  .cd.live .u b{color:var(--live);font-size:22px}
 
-  /* sessions panel */
-  .sessions{display:none;width:100%;border-top:1px dashed var(--line);margin-top:2px;padding:4px 0 2px}
-  .row.open .sessions{display:block}
-  .sess-grid{display:grid;grid-template-columns:1fr;gap:1px;background:transparent}
-  .sess{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line-soft);font-family:"IBM Plex Mono",monospace}
-  .sess:last-child{border-bottom:none}
-  .sess .snm{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:9px}
-  .sess .sdot{width:6px;height:6px;border-radius:50%;background:var(--muted-2)}
+  /* ---- Today / weekend ---- */
+  .strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .tile{border:1px solid var(--line-soft);border-radius:var(--r);background:var(--card);padding:14px 15px}
+  .tile .th{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .tile .tl{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+  .tile .tl em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gold);margin-left:6px}
+  .tile .td{font-size:11.5px;color:var(--muted-2)}
+  .ti{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line-soft);font-size:13.5px}
+  .ti:first-of-type{border-top:none}
+  .ti .dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+  .ti .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+  .ti .tm{font-family:var(--mono);font-size:12px;color:var(--gold);white-space:nowrap}
+  .ti .tm.dim{color:var(--muted-2)}
+  .tile .none{font-size:13px;color:var(--muted-2);padding:4px 0 2px}
+
+  /* ---- List ---- */
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:30px 2px 6px}
+  .sec h2{margin:0;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.02em}
+  .sec h2 small{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--muted-2);margin-left:6px;letter-spacing:0}
+  .sec .ct{font-family:var(--mono);font-size:11.5px;color:var(--muted-2)}
+  .sec.now h2{color:var(--live)}
+  .day{
+    position:sticky;top:var(--abh,112px);z-index:5;margin:14px -16px 8px;padding:7px 18px;
+    background:linear-gradient(180deg,var(--bg) 70%,rgba(10,13,20,0));
+    font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+  .day.today{color:var(--gold)}
+
+  .fx{
+    --sc:var(--muted);
+    position:relative;border:1px solid var(--line-soft);border-radius:var(--r-sm);background:var(--card);
+    margin-bottom:8px;overflow:hidden;transition:border-color .15s,background .15s;
+  }
+  .fx::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--sc)}
+  .fx.tap{cursor:pointer}
+  .fx.tap:active{background:var(--card-2)}
+  .fx.open{border-color:var(--line)}
+  .fx-main{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:13px 14px 13px 16px}
+  .fx-time{text-align:left;line-height:1.15}
+  .fx-time b{display:block;font-family:var(--mono);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+  .fx-time small{display:block;font-size:10.5px;color:var(--muted-2);margin-top:2px;letter-spacing:.04em}
+  .fx-time.dim b{color:var(--muted)}
+  .fx-info{min-width:0}
+  .fx-comp{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);min-width:0}
+  .pill{flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;
+        color:var(--sc);background:color-mix(in srgb,var(--sc) 16%,transparent)}
+  .fx-comp .cm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fx-name{font-family:var(--display);font-weight:600;font-size:16.5px;letter-spacing:-.01em;margin-top:4px;line-height:1.22}
+  .fx-venue{font-size:12.5px;color:var(--muted-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fx-live{font-size:12.5px;color:var(--live);margin-top:4px;font-weight:500}
+  .fx-more{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--gold);margin-top:6px;font-weight:500}
+  .fx-more .car{transition:transform .2s;display:inline-block}
+  .fx.open .fx-more .car{transform:rotate(180deg)}
+  .badge{font-family:var(--mono);font-size:11.5px;font-weight:600;white-space:nowrap;padding:5px 9px;border-radius:999px;
+         color:var(--muted);background:rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+  .badge.soon{color:var(--gold);background:var(--gold-soft)}
+  .badge.live{color:var(--live);background:var(--live-soft)}
+  .badge.done{color:var(--muted-2);background:transparent}
+
+  .sessions{display:none;padding:2px 14px 12px 16px}
+  .fx.open .sessions{display:block}
+  .sess{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:9px 12px;border-radius:9px;font-size:13px}
+  .sess:nth-child(odd){background:rgba(255,255,255,.025)}
+  .sess .snm{color:var(--muted)}
+  .sess .sday{color:var(--muted-2);font-size:12px}
+  .sess .stime{font-family:var(--mono);font-weight:600;color:var(--text);min-width:44px;text-align:right}
   .sess.key .snm{color:var(--text);font-weight:600}
-  .sess.key .sdot{background:var(--gold)}
-  .sess .sday{color:var(--muted-2);font-size:11.5px;min-width:52px;text-align:right}
-  .sess .stime{color:var(--gold);font-size:13px;font-weight:500;min-width:56px;text-align:right}
   .sess.key .stime{color:var(--gold)}
-  .sprintnote{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted-2);padding:6px 2px 2px;letter-spacing:.03em}
+  .snote{font-size:11.5px;color:var(--muted-2);padding:8px 12px 0}
 
-  .empty{text-align:center;color:var(--muted-2);font-family:"IBM Plex Mono",monospace;font-size:13px;padding:50px 0}
+  .note{font-size:12px;color:var(--muted-2);margin:26px 2px 0;line-height:1.55}
+  .empty{text-align:center;color:var(--muted-2);font-size:14px;padding:50px 0}
 
-  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--muted-2);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.03em;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:12px;font-size:12px;color:var(--muted-2)}
+  .printbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .printbar .pl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-right:2px}
+  .pbtn{font-size:12.5px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--muted);cursor:pointer}
+  .pbtn:hover{color:var(--text);border-color:var(--gold)}
 
-  @media (max-width:640px){
-    .hero-main{flex-direction:column;align-items:flex-start}
-    .cd{text-align:left}
-    .rd,.rcd{text-align:left}
-    .row .body{gap:10px}
-    .rcd{min-width:0}
+  @media (max-width:520px){
+    .strip{grid-template-columns:1fr}
+    .fx-main{grid-template-columns:50px 1fr auto;gap:10px}
+    .cd .u b{font-size:23px}
   }
-  /* ---- Today / Weekend tiles ---- */
-  .strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .tile{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel),var(--ink-2));padding:15px 17px;min-height:92px}
-  .tile.hot{border-color:var(--gold-dim)}
-  .tile .th{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-  .tile .th .tl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px}
-  .tile .th .cnt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
-  .tile .th .td{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted-2)}
-  .tile-item{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line-soft)}
-  .tile-item:first-of-type{border-top:none}
-  .tile-item .dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
-  .tile-item .ti-name{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tile-item .ti-time{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--gold);white-space:nowrap}
-  .tile-item .ti-time.tbc{color:var(--muted-2)}
-  .tile .none{color:var(--muted-2);font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding-top:2px}
-
-  /* ---- Print bar ---- */
-  .printbar{display:flex;align-items:center;gap:8px;margin:24px 0 2px;flex-wrap:wrap}
-  .printbar .pl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2);margin-right:2px}
-  .pbtn{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.03em;padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px}
-  .pbtn:hover{border-color:var(--gold);color:var(--text);background:var(--panel-2)}
-  .printbar .phint{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted-2)}
-
-  @media (max-width:640px){ .strip{grid-template-columns:1fr} }
-  @media (prefers-reduced-motion:reduce){.pulse{animation:none}.exp-btn .car{transition:none}}
+  @media (min-width:700px){ .wrap{padding:0 24px 64px} .appbar,.filters{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px} .day{margin-left:-24px;margin-right:-24px;padding-left:26px} }
+  @media (prefers-reduced-motion:reduce){.pulse{animation:none}.fx-more .car{transition:none}html{scroll-behavior:auto}}
   :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
   /* ---- Print output ---- */
@@ -205,68 +215,58 @@
     @page{margin:14mm}
     html,body{background:#fff !important}
     .wrap{display:none !important}
-    #printArea{display:block !important;color:#000;font-family:"IBM Plex Sans",sans-serif}
+    #printArea{display:block !important;color:#000;font-family:var(--sans)}
     #printArea *{color:#000}
     .p-head{border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px}
-    .p-title{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;margin:0}
-    .p-sub{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#555 !important;margin-top:4px}
-    .p-day{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13px;margin:14px 0 3px;border-bottom:1px solid #999;padding-bottom:3px;page-break-after:avoid}
+    .p-title{font-family:var(--display);font-weight:700;font-size:22px;margin:0}
+    .p-sub{font-family:var(--mono);font-size:10.5px;color:#555 !important;margin-top:4px}
+    .p-day{font-family:var(--display);font-weight:700;font-size:13px;margin:14px 0 3px;border-bottom:1px solid #999;padding-bottom:3px;page-break-after:avoid}
     .p-row{display:flex;gap:12px;padding:5px 0;border-bottom:1px solid #ddd;page-break-inside:avoid}
-    .p-time{font-family:"IBM Plex Mono",monospace;width:64px;flex:0 0 64px;font-weight:600;font-size:12px}
+    .p-time{font-family:var(--mono);width:64px;flex:0 0 64px;font-weight:600;font-size:12px}
     .p-body{flex:1}
-    .p-comp{font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:#555 !important}
+    .p-comp{font-family:var(--mono);font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:#555 !important}
     .p-name{font-weight:600;font-size:12.5px}
     .p-venue{font-size:10.5px;color:#555 !important}
-    .p-sess{font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:#333 !important;margin-top:2px}
-    .p-foot{margin-top:16px;padding-top:6px;border-top:1px solid #999;font-family:"IBM Plex Mono",monospace;font-size:9px;color:#666 !important}
+    .p-sess{font-family:var(--mono);font-size:9.5px;color:#333 !important;margin-top:2px}
+    .p-foot{margin-top:16px;padding-top:6px;border-top:1px solid #999;font-family:var(--mono);font-size:9px;color:#666 !important}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="topbar">
-    <div class="brand">
-      <div class="eyebrow"><span class="pulse"></span> LIVE · UPCOMING FIXTURES</div>
-      <h1>Fixtures Terminal</h1>
-      <div class="sub">Every match, race and championship you follow — counting down in real time, all times converted to your local clock.</div>
+  <header class="appbar" id="appbar">
+    <div class="ab-row">
+      <div class="logo">
+        <div class="mark">F</div>
+        <div>
+          <div class="ttl">Fixtures</div>
+          <div class="st"><span class="pulse"></span>Live countdowns · SAST</div>
+        </div>
+      </div>
+      <div class="clk"><b id="clock">--:--:--</b><span>Johannesburg</span></div>
     </div>
-    <div class="clockbox">
-      <div class="lbl">Johannesburg</div>
-      <div class="clk" id="clock">--:--:--</div>
-      <div class="tz">SAST · UTC+2</div>
-    </div>
-  </div>
+    <nav class="filters" id="filters" aria-label="Filter by sport"></nav>
+  </header>
 
-  <!-- NEXT UP -->
-  <div class="hero" id="hero"></div>
-
-  <!-- TODAY / THIS WEEKEND -->
+  <section class="hero" id="hero" aria-live="polite"></section>
   <div class="strip" id="strip"></div>
 
-  <!-- PRINT -->
-  <div class="printbar">
-    <span class="pl">Print</span>
-    <button class="pbtn" data-print="week">▤ This week</button>
-    <button class="pbtn" data-print="month">▤ This month</button>
-    <button class="pbtn" data-print="year">▤ This year</button>
-    <span class="phint">prints the current filter</span>
-  </div>
-
-  <!-- FILTERS -->
-  <div class="filters" id="filters"></div>
-  <div class="note">Kick-off / session times are in SAST and indicative — F1 &amp; MotoGP sessions and league KO slots are finalised closer to each event. Multi-day events (tours, Grand Tours, championships) show the start date.</div>
-
-  <!-- LIST -->
   <div id="list"></div>
 
+  <p class="note">All times SAST (UTC+2). F1 &amp; MotoGP sessions and league kick-offs firm up closer to each event. Multi-day events (tours, Games, championships) are listed on their start date.</p>
+
   <footer>
-    <span>FIXTURES TERMINAL · Johannesburg (SAST) · data updated 6 Nov 2026 · Nov tour locked, São Paulo this Sun</span>
-    <span id="count"></span>
+    <div class="printbar">
+      <span class="pl">Print</span>
+      <button class="pbtn" data-print="week">This week</button>
+      <button class="pbtn" data-print="month">This month</button>
+      <button class="pbtn" data-print="year">This year</button>
+    </div>
+    <span id="foot">Fixtures Terminal · curated schedule updated 6 Dec 2026</span>
   </footer>
 </div>
 
-<!-- printable output (hidden on screen) -->
 <div id="printArea"></div>
 
 <script src="live-data.js"></script>
@@ -450,17 +450,17 @@ const EVENTS = [
   {s:"golf", comp:"Major → 18 Jul 2027 · 155th Open", name:"The Open Championship", venue:"Old Course, St Andrews, Scotland", dt:"2027-07-15T07:30:00+02:00", ends:"2027-07-18", span:true, tbc:true},
   {s:"golf", comp:"Team · 100th anniversary → 19 Sep 2027", name:"Ryder Cup", venue:"Adare Manor, County Limerick, Ireland", dt:"2027-09-17T09:00:00+02:00", ends:"2027-09-19", span:true, tbc:true},
 
-  /* ---------------- OLYMPICS / MULTI-SPORT ---------------- */
-  {s:"olympics", comp:"Multi-sport → 4 Oct", name:"Asian Games — Aichi-Nagoya", venue:"Japan", dt:"2026-09-19T12:00:00+02:00", ends:"2026-10-04", span:true, tbc:true},
-  {s:"olympics", comp:"Summer Youth Olympics → 13 Nov", name:"Youth Olympic Games — Dakar 2026", venue:"Dakar, Senegal", dt:"2026-10-31T18:00:00+02:00", ends:"2026-11-13", span:true, tbc:true},
-  {s:"olympics", comp:"Next Olympic Summer Games", name:"Los Angeles 2028", venue:"Los Angeles, USA · Opening Ceremony", dt:"2028-07-14T20:00:00+02:00", ends:"2028-07-30", span:true, tbc:true},
+  /* ---------------- OLYMPICS (summer Games, every 4 years) ---------------- */
+  {s:"olympics", comp:"Summer Olympics · Opening Ceremony → 30 Jul", name:"LA 2028 Olympic Games", venue:"Los Angeles, USA · 2028 Stadium & LA Memorial Coliseum", dt:"2028-07-15T02:00:00+02:00", ends:"2028-07-30", span:true},
+  {s:"olympics", comp:"LA 2028 · Athletics → 30 Jul", name:"Olympic Athletics", venue:"LA Memorial Coliseum · track 15–24 Jul · marathons 29–30 Jul", dt:"2028-07-15T18:00:00+02:00", ends:"2028-07-30", span:true, tbc:true},
+  {s:"olympics", comp:"LA 2028 · Swimming → 30 Jul", name:"Olympic Swimming", venue:"2028 Stadium (SoFi), Inglewood", dt:"2028-07-22T18:00:00+02:00", ends:"2028-07-30", span:true, tbc:true},
+  {s:"olympics", comp:"Summer Olympics → 8 Aug 2032", name:"Brisbane 2032 Olympic Games", venue:"Brisbane, Australia · athletics & swimming schedule TBC", dt:"2032-07-23T12:00:00+02:00", ends:"2032-08-08", span:true, tbc:true},
 
-  /* ---------------- WORLD CHAMPIONSHIPS ---------------- */
-  {s:"worlds", comp:"Badminton → 23 Aug", name:"BWF World Championships", venue:"New Delhi, India", dt:"2026-08-17T08:00:00+02:00", ends:"2026-08-23", span:true, tbc:true},
-  {s:"worlds", comp:"Athletics → 13 Sep", name:"World Athletics Ultimate Championship", venue:"Budapest, Hungary", dt:"2026-09-11T18:00:00+02:00", ends:"2026-09-13", span:true, tbc:true},
-  {s:"worlds", comp:"Track Cycling → 18 Oct", name:"UCI Track Cycling World Championships", venue:"Shanghai, China", dt:"2026-10-14T12:00:00+02:00", ends:"2026-10-18", span:true, tbc:true},
-  {s:"worlds", comp:"Artistic Gymnastics → 28 Oct", name:"FIG Artistic Gymnastics World Champs", venue:"Rotterdam, Netherlands", dt:"2026-10-17T14:00:00+02:00", ends:"2026-10-28", span:true, tbc:true},
-  {s:"worlds", comp:"Swimming (25m) → 6 Dec", name:"World Short Course Swimming Champs", venue:"December 2026", dt:"2026-12-01T14:00:00+02:00", ends:"2026-12-06", span:true, tbc:true},
+  /* ---------------- WORLD CHAMPIONSHIPS (athletics & swimming, every 2 years) ---------------- */
+  {s:"worlds", comp:"World Aquatics Championships · Swimming → 18 Jul", name:"World Swimming Championships", venue:"MVM Dome, Budapest, Hungary", dt:"2027-07-10T09:30:00+02:00", ends:"2027-07-18", span:true, tbc:true},
+  {s:"worlds", comp:"World Athletics Championships → 19 Sep", name:"World Athletics Championships", venue:"Beijing National Stadium (Bird's Nest), China", dt:"2027-09-10T12:33:00+02:00", ends:"2027-09-19", span:true},
+  {s:"worlds", comp:"World Aquatics Championships · Swimming", name:"World Swimming Championships 2029", venue:"Beijing, China", dt:"2029-07-01T12:00:00+02:00", dateTbc:true},
+  {s:"worlds", comp:"World Athletics Championships", name:"World Athletics Championships 2029", venue:"Nairobi, Kenya · first ever in Africa", dt:"2029-09-01T12:00:00+02:00", dateTbc:true},
 
   /* ---------------- TENNIS (majors + marquee) ---------------- */
   {s:"tennis", comp:"Grand Slam · Main draw → 13 Sep", name:"US Open", venue:"Flushing Meadows, New York", dt:"2026-08-30T17:00:00+02:00", ends:"2026-09-13", span:true},
@@ -478,26 +478,26 @@ const filtersEl = document.getElementById('filters');
 const heroEl = document.getElementById('hero');
 const stripEl = document.getElementById('strip');
 let activeFilter = 'all';
+const openRows = new Set();          // keeps expanded session panels open across re-renders
 
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DAYS_LONG = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const LIVE_WINDOW = 3*3600*1000;     // a single event counts as "live" for 3h after its start
 
+function pad(n){ return String(n).padStart(2,'0'); }
 function fmtDate(d){ return DAYS[d.getDay()]+" "+d.getDate()+" "+MONTHS[d.getMonth()]; }
-function fmtTime(d){ return String(d.getHours()).padStart(2,'0')+":"+String(d.getMinutes()).padStart(2,'0'); }
-function monthKey(d){ return MONTHS[d.getMonth()]+" "+d.getFullYear(); }
-
+function fmtTime(d){ return pad(d.getHours())+":"+pad(d.getMinutes()); }
+function shortEnd(iso){ const d=new Date(iso+'T12:00:00+02:00'); return d.getDate()+" "+MONTHS[d.getMonth()]; }
+function sameDay(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
 function endOfDay(x){ const d=new Date(x); d.setHours(23,59,59,999); return d.getTime(); }
-// An event is still "live/upcoming" until the end of its last day:
-//  - multi-day events: until the end of their `ends` date
-//  - single events (matches, races, finals): until the end of their start day
-function keepEvent(e){
-  const now=Date.now();
-  return endOfDay(e.ends ? e.ends : e.dt) >= now;
-}
+function evKey(e){ return e.s+'|'+e.dt+'|'+e.name; }
 
-// For a currently-in-progress multi-day event, return today's day number,
-// total days, and the stage/round entry for today (if the event has one).
-// Returns null for single-day events or events not currently running.
+// Still relevant until the end of its last day (multi-day) or its start day (single)
+function keepEvent(e){ return endOfDay(e.ends ? e.ends : e.dt) >= Date.now(); }
+
+// In-progress multi-day event → today's day number, total days, today's stage
 function currentDayInfo(e){
   if(!e.span || !e.ends) return null;
   const now = new Date();
@@ -510,199 +510,208 @@ function currentDayInfo(e){
   return {dayIdx, total, stage, today:now};
 }
 
+function withTs(e){ return {...e, ts:new Date(e.dt).getTime(), d:new Date(e.dt)}; }
 function upcoming(){
-  return EVENTS.map(e=>({...e, ts:new Date(e.dt).getTime()}))
-    .filter(e=>{
-      if(activeFilter!=='all' && e.s!==activeFilter) return false;
-      return keepEvent(e);
-    })
+  return EVENTS.map(withTs)
+    .filter(e=> (activeFilter==='all' || e.s===activeFilter) && keepEvent(e))
     .sort((a,b)=>a.ts-b.ts);
 }
 
 function countdownParts(ms){
   if(ms<=0) return null;
-  const d=Math.floor(ms/86400000);
-  const h=Math.floor(ms%86400000/3600000);
-  const m=Math.floor(ms%3600000/60000);
-  const s=Math.floor(ms%60000/1000);
-  return {d,h,m,s};
+  return {d:Math.floor(ms/86400000), h:Math.floor(ms%86400000/3600000), m:Math.floor(ms%3600000/60000), s:Math.floor(ms%60000/1000)};
 }
 function cdShort(ts){
   const ms=ts-Date.now();
-  if(ms<=0) return {txt:"LIVE / TODAY", cls:"live"};
+  if(ms<=0) return ms>-LIVE_WINDOW ? {txt:"● Live", cls:"live"} : {txt:"Done", cls:"done"};
   const p=countdownParts(ms);
-  if(p.d>=1) return {txt:p.d+"d "+p.h+"h", cls:p.d<3?"soon":""};
-  return {txt:p.h+"h "+p.m+"m", cls:"soon"};
+  if(p.d>=30) return {txt:p.d+"d", cls:""};
+  if(p.d>=1)  return {txt:p.d+"d "+p.h+"h", cls:p.d<3?"soon":""};
+  return {txt:p.h+"h "+pad(p.m)+"m", cls:"soon"};
 }
 
+/* ---- Filters ---- */
 function renderFilters(){
   const counts={all:0};
-  EVENTS.forEach(e=>{
-    if(keepEvent(e)){ counts.all++; counts[e.s]=(counts[e.s]||0)+1; }
-  });
+  EVENTS.forEach(e=>{ if(keepEvent(e)){ counts.all++; counts[e.s]=(counts[e.s]||0)+1; } });
   let html=`<button class="chip ${activeFilter==='all'?'active':''}" data-f="all">All <span class="n">${counts.all}</span></button>`;
   for(const k in SPORTS){
     if(!counts[k]) continue;
     html+=`<button class="chip ${activeFilter===k?'active':''}" data-f="${k}" style="--c:${SPORTS[k].color}">
-      <span class="dot" style="color:${SPORTS[k].color}"></span>${SPORTS[k].label} <span class="n">${counts[k]}</span></button>`;
+      <span class="dot"></span>${SPORTS[k].label} <span class="n">${counts[k]}</span></button>`;
   }
   filtersEl.innerHTML=html;
-  filtersEl.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{activeFilter=c.dataset.f;renderAll();});
+  filtersEl.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    activeFilter=c.dataset.f; renderAll();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
 }
 
+/* ---- Hero: next thing that hasn't finished ---- */
+function heroPick(){
+  const now=Date.now();
+  return EVENTS.map(withTs)
+    .filter(e=> (activeFilter==='all' || e.s===activeFilter) && keepEvent(e))
+    .filter(e=> e.ts>now || currentDayInfo(e) || (!e.span && e.ts>now-LIVE_WINDOW))
+    .sort((a,b)=>{
+      // prefer events actually in progress, then soonest start
+      const la=(a.ts<=now)?0:1, lb=(b.ts<=now)?0:1;
+      return la-lb || a.ts-b.ts;
+    })[0];
+}
 function renderHero(){
-  const list=EVENTS.map(e=>({...e,ts:new Date(e.dt).getTime()}))
-    .filter(keepEvent)
-    .sort((a,b)=>a.ts-b.ts);
-  const n=list[0];
-  if(!n){heroEl.innerHTML='<div class="htag">Nothing scheduled</div>';return;}
-  const d=new Date(n.dt);
+  const n=heroPick();
+  if(!n){ heroEl.innerHTML='<div class="eyebrow">Nothing scheduled</div>'; heroEl.style.removeProperty('--sc'); return; }
   const sp=SPORTS[n.s];
+  heroEl.style.setProperty('--sc', sp.color);
   const live=currentDayInfo(n);
-  // If the top event is currently mid-flight, show today's day/stage instead of the opening date
-  const dateText = live
-    ? `${fmtDate(live.today)} · Day ${live.dayIdx} of ${live.total}${live.stage&&live.stage.time?" · "+live.stage.time+" SAST":""}`
-    : `${fmtDate(d)}${n.span?"":" · "+fmtTime(d)+" SAST"}${n.tbc&&!n.span?" (TBC)":""}`;
-  const stageLine = live && live.stage ? `<div class="comp" style="color:var(--gold);margin-top:6px">▸ ${live.stage.label}</div>` : "";
-  const tag = live ? `<b>LIVE · ${sp.label}</b>` : `NEXT UP · <b>${sp.label}</b>`;
+  const started = n.ts<=Date.now();
+  let when;
+  if(live) when=`${fmtDate(live.today)} · Day ${live.dayIdx} of ${live.total}${live.stage&&live.stage.time?" · "+live.stage.time+" SAST":""}`;
+  else if(n.dateTbc) when=`${n.d.getFullYear()} · dates TBC`;
+  else when=`${DAYS_LONG[n.d.getDay()]} ${n.d.getDate()} ${MONTHS[n.d.getMonth()]} ${n.d.getFullYear()!==new Date().getFullYear()?n.d.getFullYear():''} · ${n.span?'from ':''}${fmtTime(n.d)} SAST${n.tbc&&!n.span?' (TBC)':''}${n.ends?' → '+shortEnd(n.ends):''}`;
   heroEl.innerHTML=`
-    <div class="htag"><span class="pulse"></span> ${tag}</div>
-    <div class="hero-main">
-      <div class="hero-l">
-        <div class="comp">${n.comp}</div>
-        <div class="title">${n.name}</div>
-        ${stageLine}
-        <div class="meta">
-          <span>◷ ${dateText}</span>
-          <span>⚑ ${n.venue}</span>
-        </div>
-      </div>
-      <div class="cd" id="heroCd" data-ts="${live?Date.now():n.ts}"></div>
-    </div>`;
+    <div class="eyebrow"><span class="pulse"></span>${live||started?'Live now':'Next up'} · <span class="sp">${sp.label}</span></div>
+    <div class="comp">${n.comp.replace(/\s*→.*$/,'')}</div>
+    <div class="title">${n.name}</div>
+    ${live&&live.stage?`<div class="stage">▸ ${live.stage.label}</div>`:''}
+    <div class="meta">
+      <span><i>◷</i>${when}</span>
+      <span><i>⚑</i>${n.venue}</span>
+    </div>
+    <div class="cd" id="heroCd" data-ts="${(live||started)?0:n.ts}"></div>`;
   updateHeroCd();
 }
-
 function updateHeroCd(){
   const el=document.getElementById('heroCd');
   if(!el) return;
   const ts=+el.dataset.ts;
-  const ms=ts-Date.now();
-  const p=countdownParts(ms);
-  if(!p){ el.classList.add('livecd'); el.innerHTML=`<div class="units"><div class="u"><b>LIVE</b><span>now / today</span></div></div>`; return; }
-  el.classList.remove('livecd');
-  el.innerHTML=`<div class="units">
+  const p= ts ? countdownParts(ts-Date.now()) : null;
+  if(!p){ el.classList.add('live'); el.innerHTML=`<div class="u"><b>● LIVE</b><span>on now</span></div>`; return; }
+  el.classList.remove('live');
+  el.innerHTML=`
     <div class="u"><b>${p.d}</b><span>days</span></div>
-    <div class="u"><b>${String(p.h).padStart(2,'0')}</b><span>hrs</span></div>
-    <div class="u"><b>${String(p.m).padStart(2,'0')}</b><span>min</span></div>
-    <div class="u"><b>${String(p.s).padStart(2,'0')}</b><span>sec</span></div>
-  </div>`;
+    <div class="u"><b>${pad(p.h)}</b><span>hrs</span></div>
+    <div class="u"><b>${pad(p.m)}</b><span>min</span></div>
+    <div class="u"><b>${pad(p.s)}</b><span>sec</span></div>`;
 }
 
-function renderList(){
-  const evs=upcoming();
-  if(!evs.length){ listEl.innerHTML='<div class="empty">No upcoming fixtures in this filter.</div>'; return; }
-  let html='';
-  let curMonth='';
-  evs.forEach((e,i)=>{
-    const d=new Date(e.dt);
-    const mk=monthKey(d);
-    if(mk!==curMonth){ curMonth=mk; html+=`<div class="month">${mk}</div>`; }
-    const sp=SPORTS[e.s];
-    const cd=cdShort(e.ts);
-    const hasSess=!!e.sessions;
-    const live=currentDayInfo(e);
-    // For an in-progress multi-day event, replace the fixed start-date column with today's day
-    const dateHTML = live
-      ? `<div class="date">${fmtDate(live.today)}</div>
-         <div class="time">${live.stage&&live.stage.time?live.stage.time:'in progress'}</div>`
-      : `<div class="date">${fmtDate(d)}</div>
-         <div class="time ${e.span||e.tbc?'tbc':''}">${e.span?'from '+fmtTime(d):fmtTime(d)+(e.tbc?' TBC':'')}</div>`;
-    const stageLine = live
-      ? `<div class="venue" style="color:var(--gold);margin-top:3px">▸ Day ${live.dayIdx}/${live.total}${live.stage?" · "+live.stage.label:""}</div>`
-      : '';
-    const cdCls = live ? 'live' : cd.cls;
-    const cdTxt = live ? 'LIVE' : cd.txt;
-    html+=`<div class="row${live?' liverow':''}" data-i="${i}" data-ts="${e.ts}" ${live?'data-live="1"':''}>
-      <div class="accent" style="background:${sp.color}"></div>
-      <div class="body">
-        <div class="rl">
-          <div class="comp"><span class="tag" style="background:${sp.color}">${sp.label}</span> ${e.comp}</div>
-          <div class="name">${e.name}</div>
-          <div class="venue">${e.venue}</div>
-          ${stageLine}
-          ${hasSess?renderSessions(e):''}
-        </div>
-        <div class="rd">
-          ${dateHTML}
-        </div>
-        <div class="rcd js-rcd ${cdCls}">${cdTxt}</div>
-        ${hasSess?`<button class="exp-btn" data-toggle="${i}">Sessions<span class="car">▾</span></button>`:''}
-      </div>
-    </div>`;
-  });
-  listEl.innerHTML=html;
-  listEl.querySelectorAll('[data-toggle]').forEach(b=>{
-    b.onclick=()=>{ b.closest('.row').classList.toggle('open'); };
-  });
-  document.getElementById('count').textContent=evs.length+" fixtures shown";
-}
-
-function renderSessions(e){
-  let rows=e.sessions.map(s=>`
-    <div class="sess ${s.key?'key':''}">
-      <div class="snm"><span class="sdot"></span>${s.nm}</div>
-      <div style="display:flex;gap:14px;align-items:center">
-        <div class="sday">${s.day}</div>
-        <div class="stime">${s.time}</div>
-      </div>
-    </div>`).join('');
-  const sprint=e.sprint?`<div class="sprintnote">◆ Sprint weekend format (subject to confirmation) · all times SAST</div>`:`<div class="sprintnote">All session times SAST · confirmed closer to race week</div>`;
-  return `<div class="sessions"><div class="sess-grid">${rows}</div>${sprint}</div>`;
-}
-
-/* ---- Today / This Weekend tiles ---- */
-function evObjs(){ return EVENTS.map(e=>({...e, ts:new Date(e.dt).getTime(), d:new Date(e.dt)})); }
-function sameDay(a,b){ return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
-
+/* ---- Today / This weekend ---- */
 function comingWeekend(){
-  const now=new Date(); const day=now.getDay(); // 0 Sun .. 6 Sat
-  const satOffset = (day===0) ? -1 : (6-day); // if Sunday, Saturday was yesterday
+  const now=new Date(); const day=now.getDay();
+  const satOffset = (day===0) ? -1 : (6-day);
   const sat=new Date(now); sat.setDate(now.getDate()+satOffset); sat.setHours(0,0,0,0);
   const sun=new Date(sat); sun.setDate(sat.getDate()+1);
   return {sat,sun};
 }
 function tileItem(e){
   const sp=SPORTS[e.s];
-  const live = currentDayInfo(e);
-  let name = e.name, timeTxt;
-  if(live){
-    name = `${e.name} — Day ${live.dayIdx}/${live.total}${live.stage?" · "+live.stage.label.split(' · ')[0]:""}`;
-    timeTxt = live.stage&&live.stage.time ? live.stage.time : 'live';
-  } else {
-    timeTxt = e.span ? 'from '+fmtTime(e.d) : fmtTime(e.d);
-    if(e.tbc && !e.span) timeTxt += ' TBC';
-  }
-  return `<div class="tile-item"><span class="dot" style="background:${sp.color}"></span>
-    <span class="ti-name" title="${name}">${name}</span>
-    <span class="ti-time ${live?'':(e.span||e.tbc?'tbc':'')}">${timeTxt}</span></div>`;
+  const live=currentDayInfo(e);
+  let name=e.name, t, dim=false;
+  if(live){ name=`${e.name} · Day ${live.dayIdx}/${live.total}`; t=live.stage&&live.stage.time?live.stage.time:'live'; }
+  else { t=fmtTime(e.d); if(e.span){t='from '+t;dim=true;} if(e.tbc&&!e.span){t+=' TBC';dim=true;} }
+  return `<div class="ti"><span class="dot" style="background:${sp.color}"></span><span class="nm" title="${name}">${name}</span><span class="tm ${dim?'dim':''}">${t}</span></div>`;
 }
 function renderStrip(){
   const now=new Date();
-  const all=evObjs();
-  // "Today" now includes any multi-day event that's currently running (not just those STARTING today)
-  const today=all.filter(e=> sameDay(e.d,now) || currentDayInfo(e) ).sort((a,b)=>a.ts-b.ts);
+  const all=EVENTS.map(withTs).filter(e=>activeFilter==='all'||e.s===activeFilter);
+  const today=all.filter(e=> sameDay(e.d,now) || currentDayInfo(e)).sort((a,b)=>a.ts-b.ts);
   const {sat,sun}=comingWeekend();
-  const wknd=all.filter(e=> (sameDay(e.d,sat)||sameDay(e.d,sun)) && !sameDay(e.d,now) && !currentDayInfo(e) ).sort((a,b)=>a.ts-b.ts);
-  const wkLabel = `${DAYS[6]} ${sat.getDate()} – ${DAYS[0]} ${sun.getDate()} ${MONTHS[sun.getMonth()]}`;
+  const wknd=all.filter(e=> (sameDay(e.d,sat)||sameDay(e.d,sun)) && !sameDay(e.d,now) && !currentDayInfo(e)).sort((a,b)=>a.ts-b.ts);
+  const isWkndNow = now.getDay()===0 || now.getDay()===6;
   stripEl.innerHTML=`
-    <div class="tile ${today.length?'hot':''}">
-      <div class="th"><span class="tl">Today <span class="cnt">${today.length}</span></span><span class="td">${fmtDate(now)}</span></div>
-      ${ today.length ? today.map(tileItem).join('') : `<div class="none">No events today — clear run.</div>` }
+    <div class="tile">
+      <div class="th"><span class="tl">Today<em>${today.length}</em></span><span class="td">${fmtDate(now)}</span></div>
+      ${today.length?today.map(tileItem).join(''):`<div class="none">Nothing on today.</div>`}
     </div>
-    <div class="tile ${wknd.length?'hot':''}">
-      <div class="th"><span class="tl">This Weekend <span class="cnt">${wknd.length}</span></span><span class="td">${wkLabel}</span></div>
-      ${ wknd.length ? wknd.map(tileItem).join('') : `<div class="none">Nothing scheduled this weekend.</div>` }
+    <div class="tile">
+      <div class="th"><span class="tl">${isWkndNow?'Rest of weekend':'This weekend'}<em>${wknd.length}</em></span><span class="td">Sat ${sat.getDate()} – Sun ${sun.getDate()} ${MONTHS[sun.getMonth()]}</span></div>
+      ${wknd.length?wknd.map(tileItem).join(''):`<div class="none">Nothing else this weekend.</div>`}
     </div>`;
+}
+
+/* ---- Fixture list ---- */
+function dayLabel(d){
+  const now=new Date(); const tm=new Date(now); tm.setDate(now.getDate()+1);
+  if(sameDay(d,now)) return {t:'Today · '+fmtDate(d), today:true};
+  if(sameDay(d,tm)) return {t:'Tomorrow · '+fmtDate(d)};
+  return {t:DAYS_LONG[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]};
+}
+function timeCell(e, live){
+  if(live) return `<div class="fx-time"><b>${live.stage&&live.stage.time?live.stage.time:'Day '+live.dayIdx}</b><small>${live.stage&&live.stage.time?'today':'of '+live.total}</small></div>`;
+  if(e.dateTbc) return `<div class="fx-time dim"><b>TBC</b><small>${e.d.getFullYear()}</small></div>`;
+  if(e.span) return `<div class="fx-time ${e.tbc?'dim':''}"><b>${fmtTime(e.d)}</b><small>to ${shortEnd(e.ends)}</small></div>`;
+  return `<div class="fx-time ${e.tbc?'dim':''}"><b>${fmtTime(e.d)}</b><small>${e.tbc?'TBC':'SAST'}</small></div>`;
+}
+function fixtureRow(e){
+  const sp=SPORTS[e.s];
+  const live=currentDayInfo(e);
+  const key=evKey(e);
+  const hasSess=!!(e.sessions&&e.sessions.length);
+  const cd= live ? {txt:'● Live',cls:'live'} : (e.dateTbc ? {txt:'TBC',cls:''} : cdShort(e.ts));
+  const open=hasSess&&openRows.has(key);
+  const comp=e.comp.replace(/\s*→.*$/,'');   // end date is already shown in the time column
+  return `<div class="fx${hasSess?' tap':''}${open?' open':''}" style="--sc:${sp.color}" data-key="${key.replace(/"/g,'&quot;')}" data-ts="${e.ts}" ${live||e.dateTbc?'data-static="1"':''}>
+    <div class="fx-main"${hasSess?' role="button" tabindex="0" aria-expanded="'+open+'"':''}>
+      ${timeCell(e,live)}
+      <div class="fx-info">
+        <div class="fx-comp"><span class="pill">${sp.label}</span><span class="cm">${comp}</span></div>
+        <div class="fx-name">${e.name}</div>
+        <div class="fx-venue">${e.venue}</div>
+        ${live?`<div class="fx-live">▸ Day ${live.dayIdx} of ${live.total}${live.stage?' · '+live.stage.label:''}</div>`:''}
+        ${hasSess?`<div class="fx-more">${e.sessions.length} sessions <span class="car">▾</span></div>`:''}
+      </div>
+      <span class="badge js-rcd ${cd.cls}">${cd.txt}</span>
+    </div>
+    ${hasSess?renderSessions(e):''}
+  </div>`;
+}
+function renderSessions(e){
+  const rows=e.sessions.map(s=>`
+    <div class="sess ${s.key?'key':''}"><span class="snm">${s.nm}</span><span class="sday">${s.day}</span><span class="stime">${s.time}</span></div>`).join('');
+  const note=e.sprint?'Sprint weekend · times SAST, subject to confirmation':'All session times SAST';
+  return `<div class="sessions">${rows}<div class="snote">${note}</div></div>`;
+}
+
+function renderList(){
+  const evs=upcoming();
+  if(!evs.length){ listEl.innerHTML='<div class="empty">No upcoming fixtures for this sport.</div>'; return; }
+  const nowList=evs.filter(e=>currentDayInfo(e));
+  const rest=evs.filter(e=>!currentDayInfo(e));
+  let html='';
+  if(nowList.length){
+    html+=`<div class="sec now"><h2>Happening now</h2><span class="ct">${nowList.length}</span></div>`;
+    html+=nowList.map(fixtureRow).join('');
+  }
+  let curMonth='', curDay='';
+  const thisYear=new Date().getFullYear();
+  rest.forEach(e=>{
+    const y=e.d.getFullYear();
+    const mk = e.dateTbc ? 'y'+y : y+'-'+e.d.getMonth();
+    if(mk!==curMonth){
+      curMonth=mk; curDay='';
+      const title = e.dateTbc ? `${y} <small>dates TBC</small>` : `${MONTHS_LONG[e.d.getMonth()]}${y!==thisYear?` <small>${y}</small>`:''}`;
+      html+=`<div class="sec"><h2>${title}</h2></div>`;
+    }
+    if(!e.dateTbc){
+      const dk=e.d.toDateString();
+      if(dk!==curDay){ curDay=dk; const dl=dayLabel(e.d); html+=`<div class="day${dl.today?' today':''}">${dl.t}</div>`; }
+    }
+    html+=fixtureRow(e);
+  });
+  listEl.innerHTML=html;
+  listEl.querySelectorAll('.fx.tap').forEach(row=>{
+    const main=row.querySelector('.fx-main');
+    const toggle=()=>{
+      const k=row.dataset.key;
+      row.classList.toggle('open');
+      const o=row.classList.contains('open');
+      main.setAttribute('aria-expanded',o);
+      o?openRows.add(k):openRows.delete(k);
+    };
+    main.onclick=toggle;
+    main.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(); } };
+  });
 }
 
 /* ---- Print (week / month / year) ---- */
@@ -715,99 +724,88 @@ function rangeEnd(range){
   return end;
 }
 function doPrint(range){
-  const nowMs=Date.now();
   const end=rangeEnd(range).getTime();
   const label={week:'Next 7 days',month:'Next month',year:'Next 12 months'}[range];
   const scope = activeFilter==='all' ? 'All sports' : SPORTS[activeFilter].label;
-  const evs=evObjs().filter(e=>{
-    if(activeFilter!=='all' && e.s!==activeFilter) return false;
-    if(!keepEvent(e)) return false;   // drop anything already finished
-    return e.ts <= end;               // starts within the chosen range (ongoing events included)
-  }).sort((a,b)=>a.ts-b.ts);
-
+  const evs=upcoming().filter(e=>!e.dateTbc && e.ts<=end);
   const gen=new Date();
   let html=`<div class="p-head">
       <h1 class="p-title">Fixtures Terminal · ${label}</h1>
       <div class="p-sub">${scope} &nbsp;·&nbsp; times in SAST (UTC+2) &nbsp;·&nbsp; ${evs.length} fixtures &nbsp;·&nbsp; generated ${fmtDate(gen)} ${fmtTime(gen)}</div>
     </div>`;
-  if(!evs.length){
-    html+=`<div style="font-size:13px;margin-top:8px">No fixtures in this range for the current filter.</div>`;
-  }
+  if(!evs.length) html+=`<div style="font-size:13px;margin-top:8px">No fixtures in this range for the current filter.</div>`;
   let curDay='';
   evs.forEach(e=>{
-    const dayk=fmtDate(e.d)+e.d.getFullYear();
+    const dayk=e.d.toDateString();
     if(dayk!==curDay){ curDay=dayk; html+=`<div class="p-day">${fmtDate(e.d)}, ${e.d.getFullYear()}</div>`; }
     const timeCol = e.span ? fmtTime(e.d) : (e.tbc ? 'TBC' : fmtTime(e.d));
     let sess='';
     if(e.sessions){ sess='<div class="p-sess">'+e.sessions.map(s=>`${s.nm}: ${s.day} ${s.time}`).join('   ·   ')+(e.sprint?'   ·   (sprint fmt, TBC)':'')+'</div>'; }
-    html+=`<div class="p-row">
-      <div class="p-time">${timeCol}</div>
-      <div class="p-body">
+    html+=`<div class="p-row"><div class="p-time">${timeCol}</div><div class="p-body">
         <div class="p-comp">${SPORTS[e.s].label} — ${e.comp}</div>
         <div class="p-name">${e.name}</div>
-        <div class="p-venue">${e.venue}</div>
-        ${sess}
-      </div>
-    </div>`;
+        <div class="p-venue">${e.venue}${e.ends?' · until '+shortEnd(e.ends):''}</div>
+        ${sess}</div></div>`;
   });
   html+=`<div class="p-foot">Fixtures Terminal · SAST · session times &amp; league kick-offs are indicative and confirmed closer to each event.</div>`;
   document.getElementById('printArea').innerHTML=html;
   window.print();
 }
 
-function renderAll(){ renderFilters(); renderList(); renderHero(); renderStrip(); }
+/* keep sticky day headers just under the app bar */
+function syncAppbarHeight(){
+  const h=document.getElementById('appbar').getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--abh', Math.round(h)+'px');
+}
+
+function renderAll(){ renderFilters(); renderHero(); renderStrip(); renderList(); syncAppbarHeight(); }
 
 /* clock + ticking */
 function tick(){
   const now=new Date();
-  document.getElementById('clock').textContent=
-    String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0')+":"+String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent=pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds());
   updateHeroCd();
-  // refresh each row's short countdown in place (keeps open session panels intact)
-  document.querySelectorAll('.row').forEach(r=>{
-    if(r.dataset.live==='1') return;      // leave LIVE rows alone
-    const ts=+r.dataset.ts;
-    const el=r.querySelector('.js-rcd');
-    if(!el) return;
-    const cd=cdShort(ts);
-    el.textContent=cd.txt;
-    el.classList.remove('soon','live');
-    if(cd.cls) el.classList.add(cd.cls);
+  document.querySelectorAll('.fx[data-ts]').forEach(r=>{
+    if(r.dataset.static==='1') return;
+    const el=r.querySelector('.js-rcd'); if(!el) return;
+    const cd=cdShort(+r.dataset.ts);
+    if(el.textContent!==cd.txt){ el.textContent=cd.txt; el.className='badge js-rcd '+cd.cls; }
   });
 }
 
 document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>doPrint(b.dataset.print));
+window.addEventListener('resize', syncAppbarHeight);
 
 renderAll();
 tick();
 
-// --- Live-data enrichment (jolpica-f1 + TheSportsDB) ---
-// Runs after first paint so the UI is never blocked by the network
+// --- Live-data enrichment (jolpica-f1 + TheSportsDB) — after first paint ---
 if (window.LiveData) {
   LiveData.enrich(EVENTS).then(merged => {
-    if (merged && merged.length >= EVENTS.length) {
-      // Swap in enriched list and re-render
+    // enrich() hands back the same array when no live data came in — copy before swapping,
+    // otherwise clearing EVENTS would also wipe the list we are about to push back in
+    if (merged && merged !== EVENTS && merged.length >= EVENTS.length) {
+      const next = merged.slice();
       EVENTS.length = 0;
-      Array.prototype.push.apply(EVENTS, merged);
+      Array.prototype.push.apply(EVENTS, next);
       renderAll();
-      // Flash a tiny "live" marker in the footer
-      const f = document.querySelector('footer span');
-      if (f && !f.textContent.includes('· live')) f.textContent += ' · live';
+      const f=document.getElementById('foot');
+      if (f && !f.textContent.includes('live data')) f.textContent += ' · live data on';
     }
   }).catch(()=>{});
 }
 
 // --- Service worker (PWA install + offline) ---
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
 }
+
+let lastMinute=-1;
 setInterval(()=>{
   tick();
-  // once an hour, rebuild so events that have passed drop off (preserves current filter)
-  const now=new Date();
-  if(now.getMinutes()===0 && now.getSeconds()===0){ renderFilters(); renderList(); renderHero(); renderStrip(); }
+  // once a minute, rebuild so finished events drop off and Live/Done states refresh (keeps filter + open panels)
+  const m=new Date().getMinutes();
+  if(m!==lastMinute){ if(lastMinute!==-1) renderAll(); lastMinute=m; }
 },1000);
 </script>
 </body>
