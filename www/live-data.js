@@ -170,6 +170,11 @@
 
   // --- Public API -------------------------------------------------------------
   window.LiveData = {
+    // raw live events (cached 1h); [] on any failure
+    async load() {
+      try { const d = await loadLive(); return d.events || []; } catch { return []; }
+    },
+    merge(curated, live) { return mergeInto(curated, live); },
     async enrich(events) {
       try {
         const live = await loadLive();

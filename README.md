@@ -1,52 +1,13 @@
 # Fixtures Terminal
 
-Native Android app + Progressive Web App for live sports fixtures (SAST).
-Covers Springboks, Proteas, F1, MotoGP, cycling, Liverpool, Real Madrid,
-tennis majors, golf (PGA/LIV/DP World Tour), Olympics & World Championships.
+Native Android app + PWA for upcoming sports fixtures in SAST.
 
-Built as a Capacitor-wrapped web app — one codebase, two deliverables:
-- **Android APK** — installs natively, offline-capable, no Play Store needed
-- **Web PWA** — opens at the GitHub Pages URL, installable on iPhone
-
-Live F1 session times auto-pull from jolpica-f1; Liverpool / Real Madrid /
-Springboks fixtures pull from TheSportsDB. Everything else is curated.
-
----
-
-## 🚀 First-time setup — push this to your GitHub
-
-### 1. Create the repo
-Go to https://github.com/new and create a public repo:
-- **Owner**: `tyronmsmithza`
-- **Name**: `fixtures`
-- Leave it empty (no README, no .gitignore)
-
-### 2. Push these files
-From a terminal in the folder where you unzipped this bundle:
-```bash
-git init
-git add .
-git commit -m "Fixtures Terminal — initial"
-git branch -M main
-git remote add origin https://github.com/tyronmsmithza/fixtures.git
-git push -u origin main
-```
-
-### 3. Turn on GitHub Pages
-On GitHub: **Settings → Pages**. Source: **GitHub Actions**. That's it — the
-workflow deploys the web app automatically on every push to `main`.
-
-Web URL will be: `https://tyronmsmithza.github.io/fixtures/`
-
-### 4. Build your first APK
-Push a version tag:
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-GitHub Actions compiles the APK (~2 minutes), creates a Release, and attaches
-the `.apk` file. Watch it at **Actions** tab, then find it under **Releases**.
+- **Fixtures data:** `www/fixtures.json` — see [DATA.md](DATA.md). The app downloads the latest
+  copy from GitHub on launch, so data updates need no new APK. A weekly scheduled task refreshes it.
+- **Live feeds:** F1 calendar + sessions (jolpica-f1) and next fixtures for Liverpool, Real Madrid
+  and the Springboks (TheSportsDB) are layered on top.
+- **APK:** every push to `main` builds `fixtures-apk` in GitHub Actions (signed with the committed
+  debug key so updates install over the previous version). Push a `v*` tag to also publish a Release.
 
 ---
 

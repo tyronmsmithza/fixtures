@@ -40,6 +40,8 @@
     --c-olympics:#4fd1e8;
     --c-worlds:#ff6fb5;
     --c-tennis:#c8ea3d;
+    --c-boxing:#ff8a3d;
+    --c-events:#dfe7f5;
     --r:18px;
     --r-sm:12px;
     --display:"Space Grotesk",system-ui,sans-serif;
@@ -167,7 +169,8 @@
   .fx-comp{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);min-width:0}
   .pill{flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;
         color:var(--sc);background:color-mix(in srgb,var(--sc) 16%,transparent)}
-  .fx-comp .cm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fx-comp{align-items:flex-start}
+  .fx-comp .cm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;padding-top:1px}
   .fx-name{font-family:var(--display);font-weight:600;font-size:16.5px;letter-spacing:-.01em;margin-top:4px;line-height:1.22}
   .fx-venue{font-size:12.5px;color:var(--muted-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .fx-live{font-size:12.5px;color:var(--live);margin-top:4px;font-weight:500}
@@ -263,7 +266,7 @@
       <button class="pbtn" data-print="month">This month</button>
       <button class="pbtn" data-print="year">This year</button>
     </div>
-    <span id="foot">Fixtures Terminal · curated schedule updated 6 Dec 2026</span>
+    <span id="foot">Fixtures Terminal</span>
   </footer>
 </div>
 
@@ -272,9 +275,10 @@
 <script src="live-data.js"></script>
 <script>
 /* ---------------- DATA ----------------
-   dt: ISO with +02:00 offset already applied where known (SAST).
-   For multi-day events, dt = start. `span` = true shows a range hint via `ends`.
-   sessions: for F1 / MotoGP click-in. day = short label, key=true highlights race/final.
+   Fixtures live in fixtures.json (same folder). The app shows the copy bundled
+   in the APK straight away, then pulls the latest copy from GitHub — a weekly
+   scheduled task keeps that file up to date, so new fixtures arrive without a
+   new APK. Format of each event is documented in DATA.md.
 ------------------------------------------------- */
 const SPORTS = {
   rugby:    {label:"Rugby",    color:"var(--c-rugby)"},
@@ -286,199 +290,52 @@ const SPORTS = {
   golf:     {label:"Golf",     color:"var(--c-golf)"},
   olympics: {label:"Olympics", color:"var(--c-olympics)"},
   worlds:   {label:"World Champs", color:"var(--c-worlds)"},
-  tennis:   {label:"Tennis",   color:"var(--c-tennis)"}
+  tennis:   {label:"Tennis",   color:"var(--c-tennis)"},
+  boxing:   {label:"Boxing",   color:"var(--c-boxing)"},
+  events:   {label:"Big Events", color:"var(--c-events)"}
 };
+const REMOTE_FIXTURES = 'https://raw.githubusercontent.com/tyronmsmithza/fixtures/main/www/fixtures.json';
+const DATA_CACHE_KEY = 'fxt-data-v1';
+const EVENTS = [];          // what the screen renders (curated + live)
+let BASE = [];              // curated list from fixtures.json
+let LIVE = [];              // live F1 / team feeds
+let DATA_UPDATED = '';
 
-// helper to build F1 non-sprint sessions
-function f1Std(fp1,fp2,fp3,ql,rc){
-  return [
-    {nm:"Practice 1", day:fp1[0], time:fp1[1]},
-    {nm:"Practice 2", day:fp2[0], time:fp2[1]},
-    {nm:"Practice 3", day:fp3[0], time:fp3[1]},
-    {nm:"Qualifying", day:ql[0], time:ql[1], key:false},
-    {nm:"Race", day:rc[0], time:rc[1], key:true}
-  ];
+function validData(d){ return d && Array.isArray(d.events) && d.events.length && typeof d.updated==='string'; }
+function cleanEvents(list){ return list.filter(e=>e && SPORTS[e.s] && e.dt && !isNaN(new Date(e.dt)) && e.name); }
+function rebuildEvents(){
+  const merged = (LIVE.length && window.LiveData) ? LiveData.merge(BASE, LIVE) : BASE;
+  EVENTS.length = 0;
+  Array.prototype.push.apply(EVENTS, merged.slice());
 }
-function f1Sprint(fp1,sq,sp,ql,rc){
-  return [
-    {nm:"Practice 1", day:fp1[0], time:fp1[1]},
-    {nm:"Sprint Qualifying", day:sq[0], time:sq[1]},
-    {nm:"Sprint", day:sp[0], time:sp[1], key:false},
-    {nm:"Qualifying", day:ql[0], time:ql[1]},
-    {nm:"Race", day:rc[0], time:rc[1], key:true}
-  ];
+function useData(d){
+  if(!validData(d) || (DATA_UPDATED && d.updated < DATA_UPDATED)) return false;
+  BASE = cleanEvents(d.events); DATA_UPDATED = d.updated;
+  rebuildEvents();
+  return true;
 }
-function motoSess(ql,sp,rc){
-  return [
-    {nm:"Qualifying", day:ql[0], time:ql[1]},
-    {nm:"Sprint", day:sp[0], time:sp[1]},
-    {nm:"Race", day:rc[0], time:rc[1], key:true}
-  ];
+async function fetchJSON(url){
+  const r = await fetch(url, {cache:'no-store'});
+  if(!r.ok) throw new Error(url+' '+r.status);
+  return r.json();
 }
-
-const EVENTS = [
-  /* ---------------- RUGBY ---------------- */
-  {s:"rugby", comp:"Test Match", name:"Argentina v South Africa", venue:"Estadio José Amalfitani, Buenos Aires", dt:"2026-08-08T21:00:00+02:00", tbc:true},
-  {s:"rugby", comp:"Rugby's Greatest Rivalry · 1st Test", name:"South Africa v All Blacks", venue:"Ellis Park, Johannesburg", dt:"2026-08-22T17:05:00+02:00"},
-  {s:"rugby", comp:"Rugby's Greatest Rivalry · 2nd Test", name:"South Africa v All Blacks", venue:"Cape Town Stadium, Cape Town", dt:"2026-08-29T17:10:00+02:00"},
-  {s:"rugby", comp:"Rugby's Greatest Rivalry · 3rd Test", name:"South Africa v All Blacks", venue:"FNB Stadium, Johannesburg", dt:"2026-09-05T17:10:00+02:00"},
-  {s:"rugby", comp:"Rugby's Greatest Rivalry · 4th Test", name:"South Africa v All Blacks", venue:"M&T Bank Stadium, Baltimore (USA)", dt:"2026-09-12T23:00:00+02:00"},
-  {s:"rugby", comp:"Test Match", name:"Australia v South Africa", venue:"Optus Stadium, Perth", dt:"2026-09-27T13:45:00+02:00", tbc:true},
-  {s:"rugby", comp:"Nations Championship · Rd 4", name:"Italy v South Africa", venue:"Allianz Stadium, Turin", dt:"2026-11-07T13:40:00+02:00"},
-  {s:"rugby", comp:"Nations Championship · Rd 5", name:"France v South Africa", venue:"Stade de France, Saint-Denis", dt:"2026-11-13T22:10:00+02:00"},
-  {s:"rugby", comp:"Nations Championship · Rd 6", name:"Ireland v South Africa", venue:"Aviva Stadium, Dublin", dt:"2026-11-21T18:40:00+02:00"},
-  {s:"rugby", comp:"Nations Championship · Finals Weekend → 29 Nov", name:"Finals Weekend (if SA qualify)", venue:"Allianz Stadium, Twickenham, London", dt:"2026-11-27T18:00:00+02:00", ends:"2026-11-29", span:true, tbc:true},
-
-  /* ---------------- CRICKET (Proteas) ---------------- */
-  {s:"cricket", comp:"Australia in SA · 1st ODI", name:"South Africa v Australia", venue:"Kingsmead, Durban", dt:"2026-09-24T10:00:00+02:00"},
-  {s:"cricket", comp:"Australia in SA · 2nd ODI (Pink Day)", name:"South Africa v Australia", venue:"Wanderers, Johannesburg", dt:"2026-09-27T10:00:00+02:00"},
-  {s:"cricket", comp:"Australia in SA · 3rd ODI", name:"South Africa v Australia", venue:"JB Marks Oval, Potchefstroom", dt:"2026-09-30T10:00:00+02:00"},
-  {s:"cricket", comp:"Australia in SA · 1st Test (Day 1)", name:"South Africa v Australia", venue:"Kingsmead, Durban", dt:"2026-10-09T10:00:00+02:00", ends:"2026-10-13"},
-  {s:"cricket", comp:"Australia in SA · 2nd Test (Day 1)", name:"South Africa v Australia", venue:"St George's Park, Gqeberha", dt:"2026-10-18T10:00:00+02:00", ends:"2026-10-22"},
-  {s:"cricket", comp:"Australia in SA · 3rd Test (Day 1)", name:"South Africa v Australia", venue:"Newlands, Cape Town", dt:"2026-10-27T10:00:00+02:00", ends:"2026-10-31"},
-  {s:"cricket", comp:"Bangladesh in SA · 3rd ODI", name:"South Africa v Bangladesh", venue:"Newlands, Cape Town", dt:"2026-12-07T13:30:00+02:00"},
-  {s:"cricket", comp:"Bangladesh in SA · 1st T20I", name:"South Africa v Bangladesh", venue:"Kimberley Oval, Kimberley", dt:"2026-12-10T18:00:00+02:00"},
-  {s:"cricket", comp:"Bangladesh in SA · 2nd T20I", name:"South Africa v Bangladesh", venue:"Willowmoore Park, Benoni", dt:"2026-12-12T14:30:00+02:00"},
-  {s:"cricket", comp:"Bangladesh in SA · 3rd T20I", name:"South Africa v Bangladesh", venue:"SuperSport Park, Centurion", dt:"2026-12-13T14:30:00+02:00"},
-  {s:"cricket", comp:"England in SA · 1st Test (Day 1)", name:"South Africa v England", venue:"Wanderers, Johannesburg", dt:"2026-12-17T10:00:00+02:00", ends:"2026-12-21"},
-  {s:"cricket", comp:"England in SA · Boxing Day Test", name:"South Africa v England", venue:"SuperSport Park, Centurion", dt:"2026-12-26T10:00:00+02:00", ends:"2026-12-30"},
-  {s:"cricket", comp:"England in SA · New Year's Test", name:"South Africa v England", venue:"Newlands, Cape Town", dt:"2027-01-03T10:30:00+02:00", ends:"2027-01-07"},
-  {s:"cricket", comp:"England in SA · 1st ODI", name:"South Africa v England", venue:"Boland Park, Paarl", dt:"2027-01-10T10:00:00+02:00"},
-  {s:"cricket", comp:"England in SA · 2nd ODI", name:"South Africa v England", venue:"Mangaung Oval, Bloemfontein", dt:"2027-01-13T13:30:00+02:00"},
-  {s:"cricket", comp:"England in SA · 3rd ODI", name:"South Africa v England", venue:"Mangaung Oval, Bloemfontein", dt:"2027-01-15T10:00:00+02:00"},
-
-  /* ---------------- F1 ---------------- */
-  {s:"f1", comp:"Formula 1 · Round 15", name:"Dutch Grand Prix", venue:"Circuit Zandvoort, Netherlands", dt:"2026-08-23T15:00:00+02:00",
-    sessions:f1Std(["Fri","13:30"],["Fri","17:00"],["Sat","12:30"],["Sat","16:00"],["Sun","15:00"])},
-  {s:"f1", comp:"Formula 1 · Round 16", name:"Italian Grand Prix", venue:"Monza, Italy", dt:"2026-09-06T15:00:00+02:00",
-    sessions:f1Std(["Fri","13:30"],["Fri","17:00"],["Sat","12:30"],["Sat","16:00"],["Sun","15:00"])},
-  {s:"f1", comp:"Formula 1 · Round 17", name:"Madrid Grand Prix", venue:"Madring, Madrid, Spain", dt:"2026-09-13T15:00:00+02:00",
-    sessions:f1Std(["Fri","13:30"],["Fri","17:00"],["Sat","12:30"],["Sat","16:00"],["Sun","15:00"])},
-  {s:"f1", comp:"Formula 1 · Round 18", name:"Azerbaijan Grand Prix", venue:"Baku City Circuit", dt:"2026-09-27T13:00:00+02:00",
-    sessions:f1Std(["Fri","10:30"],["Fri","14:00"],["Sat","10:30"],["Sat","14:00"],["Sun","13:00"])},
-  {s:"f1", comp:"Formula 1 · Round 19", name:"Singapore Grand Prix", venue:"Marina Bay Street Circuit (night)", dt:"2026-10-11T14:00:00+02:00",
-    sessions:f1Std(["Fri","11:30"],["Fri","15:00"],["Sat","11:30"],["Sat","15:00"],["Sun","14:00"])},
-  {s:"f1", comp:"Formula 1 · Round 20", name:"United States Grand Prix", venue:"Circuit of the Americas, Austin", dt:"2026-10-25T21:00:00+02:00", sprint:true,
-    sessions:f1Sprint(["Fri","19:30"],["Fri","23:30"],["Sat","19:00"],["Sat","23:00"],["Sun","21:00"])},
-  {s:"f1", comp:"Formula 1 · Round 21", name:"Mexico City Grand Prix", venue:"Autódromo Hermanos Rodríguez", dt:"2026-11-01T22:00:00+02:00",
-    sessions:f1Std(["Fri","20:30"],["Sat","00:00"],["Sat","19:30"],["Sat","23:00"],["Sun","22:00"])},
-  {s:"f1", comp:"Formula 1 · Round 22", name:"São Paulo Grand Prix", venue:"Interlagos, Brazil", dt:"2026-11-08T19:00:00+02:00",
-    sessions:f1Std(["Fri","17:30"],["Fri","21:00"],["Sat","16:30"],["Sat","20:00"],["Sun","19:00"])},
-  {s:"f1", comp:"Formula 1 · Round 23", name:"Las Vegas Grand Prix", venue:"Las Vegas Strip Circuit (night)", dt:"2026-11-22T06:00:00+02:00",
-    sessions:f1Std(["Fri","05:30"],["Fri","09:00"],["Sat","05:30"],["Sat","09:00"],["Sun","06:00"])},
-  {s:"f1", comp:"Formula 1 · Round 24", name:"Qatar Grand Prix", venue:"Lusail International Circuit (night)", dt:"2026-11-29T19:00:00+02:00", sprint:true,
-    sessions:f1Sprint(["Fri","15:30"],["Fri","19:30"],["Sat","16:00"],["Sat","20:00"],["Sun","19:00"])},
-  {s:"f1", comp:"Formula 1 · Round 25 · Finale", name:"Abu Dhabi Grand Prix", venue:"Yas Marina Circuit", dt:"2026-12-06T15:00:00+02:00",
-    sessions:f1Std(["Fri","11:30"],["Fri","15:00"],["Sat","12:30"],["Sat","16:00"],["Sun","15:00"])},
-
-  /* ---------------- MotoGP ---------------- */
-  {s:"motogp", comp:"MotoGP · British GP", name:"British Grand Prix", venue:"Silverstone, UK", dt:"2026-08-09T15:00:00+02:00",
-    sessions:motoSess(["Sat","12:50"],["Sat","16:00"],["Sun","15:00"])},
-  {s:"motogp", comp:"MotoGP · Aragón GP", name:"Aragón Grand Prix", venue:"MotorLand Aragón, Spain", dt:"2026-08-30T14:00:00+02:00",
-    sessions:motoSess(["Sat","11:50"],["Sat","15:00"],["Sun","14:00"])},
-  {s:"motogp", comp:"MotoGP · San Marino GP", name:"San Marino Grand Prix", venue:"Misano World Circuit", dt:"2026-09-13T14:00:00+02:00",
-    sessions:motoSess(["Sat","11:50"],["Sat","15:00"],["Sun","14:00"])},
-  {s:"motogp", comp:"MotoGP · Austrian GP", name:"Austrian Grand Prix", venue:"Red Bull Ring, Spielberg", dt:"2026-09-20T14:00:00+02:00",
-    sessions:motoSess(["Sat","11:50"],["Sat","15:00"],["Sun","14:00"])},
-  {s:"motogp", comp:"MotoGP · Japanese GP", name:"Japanese Grand Prix", venue:"Mobility Resort Motegi", dt:"2026-10-04T07:00:00+02:00",
-    sessions:motoSess(["Sat","04:00"],["Sat","08:00"],["Sun","07:00"])},
-  {s:"motogp", comp:"MotoGP · Indonesian GP", name:"Indonesian Grand Prix", venue:"Mandalika Circuit", dt:"2026-10-11T09:00:00+02:00",
-    sessions:motoSess(["Sat","05:00"],["Sat","09:00"],["Sun","09:00"])},
-  {s:"motogp", comp:"MotoGP · Australian GP", name:"Australian Grand Prix", venue:"Phillip Island", dt:"2026-10-25T05:00:00+02:00",
-    sessions:motoSess(["Sat","03:00"],["Sat","06:00"],["Sun","05:00"])},
-
-  /* ---------------- CYCLING ---------------- */
-  {s:"cycling", comp:"Grand Tour · 21 stages → 13 Sep", name:"La Vuelta a España", venue:"Monaco → Granada · finishes 13 Sep", dt:"2026-08-22T17:00:00+02:00", ends:"2026-09-13", span:true,
-    stages:[
-      {label:"Stage 1 · Monaco ITT · 9km", time:"17:00"},
-      {label:"Stage 2 · Monaco → Manosque · 216km hilly", time:"13:15"},
-      {label:"Stage 3 · Gruissan → Font Romeu · 167km", time:"13:15"},
-      {label:"Stage 4 · Andorra la Vella loop · 105km mountain", time:"14:49"},
-      {label:"Stage 5 · Falset → Roquetes · 171km hilly", time:"13:30"},
-      {label:"Stage 6 · Alcossebre → Castellón · 177km medium mtn", time:"13:30"},
-      {label:"Stage 7 · Vall d'Alba → Aramón Valdelinares · 150km mtn", time:"13:30"},
-      {label:"Stage 8 · Puçol → Xeraco · 176km flat", time:"13:30"},
-      {label:"Stage 9 · Villajoyosa → Alto de Aitana · 187km summit finish", time:"13:15"},
-      {label:"Rest day · Alicante"},
-      {label:"Stage 10 · Benidorm → Calar Alto", time:"13:15"},
-      {label:"Stage 11 · Almería → Peñas Blancas · summit finish", time:"13:15"},
-      {label:"Stage 12 · Ronda → Antequera", time:"13:30"},
-      {label:"Stage 13 · Sanlúcar → Rota", time:"13:30"},
-      {label:"Stage 14 · Écija → Cazorla", time:"13:15"},
-      {label:"Stage 15 · Andújar → Sierra Nevada · summit finish", time:"13:00"},
-      {label:"Rest day · Granada"},
-      {label:"Stage 16 · Cortegana → La Rábida", time:"13:30"},
-      {label:"Stage 17 · Dos Hermanas → Sevilla · 185km flat", time:"13:00"},
-      {label:"Stage 18 · ITT · 32.5km", time:"14:00"},
-      {label:"Stage 19 · mountain stage", time:"13:15"},
-      {label:"Stage 20 · Collado del Alguacil · queen stage", time:"12:45"},
-      {label:"Stage 21 · Granada finale", time:"14:30"}
-    ]},
-  {s:"cycling", comp:"UCI Road World Championships → 27 Sep", name:"Road World Championships", venue:"Montréal, Canada", dt:"2026-09-20T16:00:00+02:00", ends:"2026-09-27", span:true, tbc:true},
-  {s:"cycling", comp:"UEC European Championships → 7 Oct", name:"European Road Championships", venue:"Ljubljana, Slovenia", dt:"2026-10-02T11:00:00+02:00", ends:"2026-10-07", span:true, tbc:true},
-  {s:"cycling", comp:"Monument", name:"Il Lombardia", venue:"Lombardy, Italy", dt:"2026-10-10T11:00:00+02:00", tbc:true},
-
-  /* ---------------- FOOTBALL ---------------- */
-  {s:"football", comp:"Premier League · MW1", name:"Newcastle v Liverpool", venue:"St James' Park", dt:"2026-08-23T17:30:00+02:00"},
-  {s:"football", comp:"La Liga · MW2", name:"Espanyol v Real Madrid", venue:"RCDE Stadium, Barcelona", dt:"2026-08-23T21:00:00+02:00", tbc:true},
-  {s:"football", comp:"La Liga · MW1", name:"Real Madrid v Real Sociedad", venue:"Santiago Bernabéu", dt:"2026-08-26T21:00:00+02:00"},
-  {s:"football", comp:"Premier League · MW2", name:"Liverpool v Nottingham Forest", venue:"Anfield", dt:"2026-08-29T16:00:00+02:00", tbc:true},
-  {s:"football", comp:"La Liga · MW3", name:"Real Madrid v Málaga", venue:"Santiago Bernabéu", dt:"2026-08-30T17:00:00+02:00"},
-  {s:"football", comp:"La Liga · MW4", name:"Real Betis v Real Madrid", venue:"Benito Villamarín, Seville", dt:"2026-09-04T21:00:00+02:00"},
-  {s:"football", comp:"Champions League · MD1", name:"Liverpool v Atlético Madrid", venue:"Anfield, Liverpool", dt:"2026-09-09T21:00:00+02:00"},
-  {s:"football", comp:"Champions League · MD2", name:"LASK v Liverpool", venue:"Raiffeisen Arena, Linz", dt:"2026-10-14T18:45:00+02:00"},
-  {s:"football", comp:"Champions League · MD2", name:"Roma v Real Madrid", venue:"Stadio Olimpico, Rome", dt:"2026-10-14T21:00:00+02:00"},
-  {s:"football", comp:"Champions League · MD5", name:"Liverpool v PSV Eindhoven", venue:"Anfield, Liverpool", dt:"2026-11-24T22:00:00+02:00", tbc:true},
-  {s:"football", comp:"Champions League · MD5", name:"Real Madrid v Olympiacos", venue:"Santiago Bernabéu", dt:"2026-11-25T22:00:00+02:00", tbc:true},
-  {s:"football", comp:"Champions League · Final", name:"UEFA Champions League Final", venue:"Estadio Metropolitano, Madrid", dt:"2027-06-05T21:00:00+02:00", tbc:true},
-  {s:"tennis", comp:"Davis Cup Finals → 29 Nov", name:"Davis Cup Finals", venue:"SuperTennis Arena, Bologna", dt:"2026-11-24T14:00:00+02:00", ends:"2026-11-29", span:true, tbc:true},
-  {s:"football", comp:"La Liga · MW6 · Madrid Derby", name:"Atlético Madrid v Real Madrid", venue:"Riyadh Air Metropolitano", dt:"2026-09-20T21:00:00+02:00", tbc:true},
-  {s:"football", comp:"La Liga · MW10 · El Clásico", name:"Barcelona v Real Madrid", venue:"Camp Nou, Barcelona", dt:"2026-10-25T22:00:00+02:00", tbc:true},
-
-  /* ---------------- GOLF ---------------- */
-  {s:"golf", comp:"FedEx Cup Playoffs · Event 1 → 16 Aug", name:"FedEx St. Jude Championship", venue:"TPC Southwind, Memphis", dt:"2026-08-13T18:00:00+02:00", ends:"2026-08-16", span:true, tbc:true},
-  {s:"golf", comp:"FedEx Cup Playoffs · Event 2 → 23 Aug", name:"BMW Championship", venue:"Bellerive CC, St Louis", dt:"2026-08-20T18:00:00+02:00", ends:"2026-08-23", span:true, tbc:true},
-  {s:"golf", comp:"FedEx Cup Playoffs · Finale → 30 Aug", name:"Tour Championship", venue:"East Lake GC, Atlanta", dt:"2026-08-27T18:00:00+02:00", ends:"2026-08-30", span:true, tbc:true},
-  {s:"golf", comp:"LIV Golf · Season Finale → 30 Aug", name:"Aramco LIV Golf Michigan Team Championship", venue:"The Cardinal at St John's Resort, Michigan", dt:"2026-08-27T19:00:00+02:00", ends:"2026-08-30", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour → 30 Aug", name:"Betfred British Masters", venue:"The Belfry, Sutton Coldfield, England", dt:"2026-08-27T13:00:00+02:00", ends:"2026-08-30", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour → 6 Sep", name:"Omega European Masters", venue:"Crans-sur-Sierre GC, Crans Montana, Switzerland", dt:"2026-09-03T11:00:00+02:00", ends:"2026-09-06", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour → 13 Sep", name:"Amgen Irish Open", venue:"Trump International, Doonbeg, Ireland", dt:"2026-09-10T09:00:00+02:00", ends:"2026-09-13", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour · Rolex Series → 20 Sep", name:"BMW PGA Championship", venue:"Wentworth Club, Virginia Water, England", dt:"2026-09-17T11:00:00+02:00", ends:"2026-09-20", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour → 27 Sep", name:"FedEx Open de France", venue:"Le Golf National, Saint-Quentin-en-Yvelines, France", dt:"2026-09-24T11:00:00+02:00", ends:"2026-09-27", span:true, tbc:true},
-  {s:"golf", comp:"Team Golf → 27 Sep", name:"Presidents Cup", venue:"Medinah CC, Illinois", dt:"2026-09-22T18:00:00+02:00", ends:"2026-09-27", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour → 4 Oct", name:"Alfred Dunhill Links Championship", venue:"Old Course St Andrews · Carnoustie · Kingsbarns", dt:"2026-10-01T09:00:00+02:00", ends:"2026-10-04", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour → 11 Oct", name:"Open de España", venue:"Club de Campo Villa de Madrid, Spain", dt:"2026-10-08T11:00:00+02:00", ends:"2026-10-11", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour → 18 Oct", name:"DP World India Championship", venue:"Delhi GC, India", dt:"2026-10-15T05:30:00+02:00", ends:"2026-10-18", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour → 25 Oct", name:"Genesis Championship", venue:"South Korea (venue TBC)", dt:"2026-10-22T03:00:00+02:00", ends:"2026-10-25", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour · Rolex Series → 8 Nov", name:"Abu Dhabi Championship", venue:"Yas Links GC, UAE", dt:"2026-11-05T09:00:00+02:00", ends:"2026-11-08", span:true, tbc:true},
-  {s:"golf", comp:"DP World Tour · Season Finale → 15 Nov", name:"DP World Tour Championship", venue:"Jumeirah Golf Estates, Dubai", dt:"2026-11-12T09:00:00+02:00", ends:"2026-11-15", span:true, tbc:true},
-  {s:"golf", comp:"Major → 11 Apr 2027", name:"The Masters", venue:"Augusta National GC, Georgia", dt:"2027-04-08T15:00:00+02:00", ends:"2027-04-11", span:true, tbc:true},
-  {s:"golf", comp:"Major → 23 May 2027", name:"PGA Championship", venue:"PGA Frisco (Fields Ranch East), Texas", dt:"2027-05-20T14:00:00+02:00", ends:"2027-05-23", span:true, tbc:true},
-  {s:"golf", comp:"Major → 20 Jun 2027", name:"US Open", venue:"Pebble Beach Golf Links, California", dt:"2027-06-17T16:00:00+02:00", ends:"2027-06-20", span:true, tbc:true},
-  {s:"golf", comp:"Major → 18 Jul 2027 · 155th Open", name:"The Open Championship", venue:"Old Course, St Andrews, Scotland", dt:"2027-07-15T07:30:00+02:00", ends:"2027-07-18", span:true, tbc:true},
-  {s:"golf", comp:"Team · 100th anniversary → 19 Sep 2027", name:"Ryder Cup", venue:"Adare Manor, County Limerick, Ireland", dt:"2027-09-17T09:00:00+02:00", ends:"2027-09-19", span:true, tbc:true},
-
-  /* ---------------- OLYMPICS (summer Games, every 4 years) ---------------- */
-  {s:"olympics", comp:"Summer Olympics · Opening Ceremony → 30 Jul", name:"LA 2028 Olympic Games", venue:"Los Angeles, USA · 2028 Stadium & LA Memorial Coliseum", dt:"2028-07-15T02:00:00+02:00", ends:"2028-07-30", span:true},
-  {s:"olympics", comp:"LA 2028 · Athletics → 30 Jul", name:"Olympic Athletics", venue:"LA Memorial Coliseum · track 15–24 Jul · marathons 29–30 Jul", dt:"2028-07-15T18:00:00+02:00", ends:"2028-07-30", span:true, tbc:true},
-  {s:"olympics", comp:"LA 2028 · Swimming → 30 Jul", name:"Olympic Swimming", venue:"2028 Stadium (SoFi), Inglewood", dt:"2028-07-22T18:00:00+02:00", ends:"2028-07-30", span:true, tbc:true},
-  {s:"olympics", comp:"Summer Olympics → 8 Aug 2032", name:"Brisbane 2032 Olympic Games", venue:"Brisbane, Australia · athletics & swimming schedule TBC", dt:"2032-07-23T12:00:00+02:00", ends:"2032-08-08", span:true, tbc:true},
-
-  /* ---------------- WORLD CHAMPIONSHIPS (athletics & swimming, every 2 years) ---------------- */
-  {s:"worlds", comp:"World Aquatics Championships · Swimming → 18 Jul", name:"World Swimming Championships", venue:"MVM Dome, Budapest, Hungary", dt:"2027-07-10T09:30:00+02:00", ends:"2027-07-18", span:true, tbc:true},
-  {s:"worlds", comp:"World Athletics Championships → 19 Sep", name:"World Athletics Championships", venue:"Beijing National Stadium (Bird's Nest), China", dt:"2027-09-10T12:33:00+02:00", ends:"2027-09-19", span:true},
-  {s:"worlds", comp:"World Aquatics Championships · Swimming", name:"World Swimming Championships 2029", venue:"Beijing, China", dt:"2029-07-01T12:00:00+02:00", dateTbc:true},
-  {s:"worlds", comp:"World Athletics Championships", name:"World Athletics Championships 2029", venue:"Nairobi, Kenya · first ever in Africa", dt:"2029-09-01T12:00:00+02:00", dateTbc:true},
-
-  /* ---------------- TENNIS (majors + marquee) ---------------- */
-  {s:"tennis", comp:"Grand Slam · Main draw → 13 Sep", name:"US Open", venue:"Flushing Meadows, New York", dt:"2026-08-30T17:00:00+02:00", ends:"2026-09-13", span:true},
-  {s:"tennis", comp:"Grand Slam · Women's Final", name:"US Open — Women's Final", venue:"Arthur Ashe Stadium, New York", dt:"2026-09-12T22:00:00+02:00"},
-  {s:"tennis", comp:"Grand Slam · Men's Final", name:"US Open — Men's Final", venue:"Arthur Ashe Stadium, New York", dt:"2026-09-13T22:00:00+02:00"},
-  {s:"tennis", comp:"Team Exhibition → 27 Sep", name:"Laver Cup", venue:"The O2 Arena, London", dt:"2026-09-25T13:00:00+02:00", ends:"2026-09-27", span:true, tbc:true},
-  {s:"tennis", comp:"WTA Finals → 14 Nov · starts tomorrow", name:"WTA Finals", venue:"King Saud University Indoor Arena, Riyadh", dt:"2026-11-07T16:00:00+02:00", ends:"2026-11-14", span:true},
-  {s:"tennis", comp:"Nitto ATP Finals → 22 Nov", name:"Nitto ATP Finals", venue:"Inalpi Arena, Turin", dt:"2026-11-15T14:00:00+02:00", ends:"2026-11-22", span:true},
-  {s:"tennis", comp:"Next Grand Slam → Jan 2027", name:"Australian Open 2027", venue:"Melbourne Park, Australia", dt:"2027-01-18T09:00:00+02:00", ends:"2027-01-31", span:true, tbc:true}
-];
+async function loadFixtures(){
+  // 1) newest of: last download (localStorage) vs copy bundled with the app
+  let cached=null;
+  try { cached = JSON.parse(localStorage.getItem(DATA_CACHE_KEY)); } catch {}
+  let bundled=null;
+  try { bundled = await fetchJSON('fixtures.json'); } catch {}
+  const first = [cached, bundled].filter(validData).sort((x,y)=> y.updated.localeCompare(x.updated))[0];
+  if(first){ useData(first); renderAll(); }
+  // 2) latest from GitHub (cache-busted every 10 min)
+  try {
+    const remote = await fetchJSON(REMOTE_FIXTURES+'?t='+Math.floor(Date.now()/600000));
+    if(validData(remote) && (!DATA_UPDATED || remote.updated >= DATA_UPDATED)){
+      try { localStorage.setItem(DATA_CACHE_KEY, JSON.stringify(remote)); } catch {}
+      useData(remote); renderAll();
+    }
+  } catch {}
+}
 
 /* ---------------- RENDER ---------------- */
 const listEl = document.getElementById('list');
@@ -683,7 +540,7 @@ function renderSessions(e){
 
 function renderList(){
   const evs=upcoming();
-  if(!evs.length){ listEl.innerHTML='<div class="empty">No upcoming fixtures for this sport.</div>'; return; }
+  if(!evs.length){ listEl.innerHTML= DATA_UPDATED ? '<div class="empty">No upcoming fixtures for this sport.</div>' : '<div class="empty">Loading fixtures…</div>'; return; }
   const nowList=evs.filter(e=>currentDayInfo(e));
   const rest=evs.filter(e=>!currentDayInfo(e));
   let html='';
@@ -766,7 +623,13 @@ function syncAppbarHeight(){
   document.documentElement.style.setProperty('--abh', Math.round(h)+'px');
 }
 
-function renderAll(){ renderFilters(); renderHero(); renderStrip(); renderList(); syncAppbarHeight(); }
+function renderFoot(){
+  const f=document.getElementById('foot'); if(!f||!DATA_UPDATED) return;
+  const d=new Date(DATA_UPDATED);
+  const live = f.textContent.includes('live feeds on') ? ' · live feeds on' : '';
+  f.textContent = `Fixtures Terminal · schedule updated ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`+live;
+}
+function renderAll(){ renderFilters(); renderHero(); renderStrip(); renderList(); renderFoot(); syncAppbarHeight(); }
 
 /* clock + ticking */
 function tick(){
@@ -787,21 +650,16 @@ window.addEventListener('resize', syncAppbarHeight);
 renderAll();
 tick();
 
-// --- Live-data enrichment (jolpica-f1 + TheSportsDB) — after first paint ---
-if (window.LiveData) {
-  LiveData.enrich(EVENTS).then(merged => {
-    // enrich() hands back the same array when no live data came in — copy before swapping,
-    // otherwise clearing EVENTS would also wipe the list we are about to push back in
-    if (merged && merged !== EVENTS && merged.length >= EVENTS.length) {
-      const next = merged.slice();
-      EVENTS.length = 0;
-      Array.prototype.push.apply(EVENTS, next);
-      renderAll();
-      const f=document.getElementById('foot');
-      if (f && !f.textContent.includes('live data')) f.textContent += ' · live data on';
-    }
-  }).catch(()=>{});
-}
+// load fixtures (bundled → cached → GitHub), then layer the live F1 / team feeds on top
+loadFixtures().then(async ()=>{
+  if(!window.LiveData) return;
+  LIVE = await LiveData.load();
+  if(LIVE.length){
+    rebuildEvents(); renderAll();
+    const f=document.getElementById('foot');
+    if(f && !f.textContent.includes('live')) f.textContent += ' · live feeds on';
+  }
+});
 
 // --- Service worker (PWA install + offline) ---
 if ('serviceWorker' in navigator) {

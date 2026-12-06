@@ -1,12 +1,13 @@
 // Fixtures Terminal — service worker
 // Cache app shell for offline use; network-first for live API calls.
-const SHELL_CACHE = 'fixtures-shell-v4';
+const SHELL_CACHE = 'fixtures-shell-v5';
 const API_CACHE = 'fixtures-api-v1';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './live-data.js',
+  './fixtures.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
@@ -26,7 +27,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   // Live API: network-first with 10-min cache fallback
-  if (url.hostname.includes('jolpi.ca') || url.hostname.includes('thesportsdb.com')) {
+  if (url.hostname.includes('jolpi.ca') || url.hostname.includes('thesportsdb.com') ||
+      url.hostname.includes('githubusercontent.com') || url.pathname.endsWith('/fixtures.json')) {
     e.respondWith(
       fetch(e.request).then(res => {
         const copy = res.clone();

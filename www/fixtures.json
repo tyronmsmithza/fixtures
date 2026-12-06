@@ -1,0 +1,1022 @@
+{
+ "updated": "2026-12-06T13:30:00Z",
+ "events": [
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 25 · Finale",
+   "name": "Abu Dhabi Grand Prix",
+   "venue": "Yas Marina Circuit",
+   "dt": "2026-12-06T15:00:00+02:00",
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "11:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "15:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "12:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cricket",
+   "comp": "Bangladesh in SA · 3rd ODI",
+   "name": "South Africa v Bangladesh",
+   "venue": "Newlands, Cape Town",
+   "dt": "2026-12-07T13:30:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · MD6",
+   "name": "Liverpool v Porto",
+   "venue": "Anfield, Liverpool",
+   "dt": "2026-12-09T22:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · MD6",
+   "name": "Arsenal v Real Madrid",
+   "venue": "Emirates Stadium, London",
+   "dt": "2026-12-09T22:00:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "Bangladesh in SA · 1st T20I",
+   "name": "South Africa v Bangladesh",
+   "venue": "Kimberley Oval, Kimberley",
+   "dt": "2026-12-10T18:00:00+02:00"
+  },
+  {
+   "s": "boxing",
+   "comp": "Heavyweight · WBA super title · card start",
+   "name": "Tyson Fury v Anthony Joshua",
+   "venue": "Principality Stadium, Cardiff",
+   "dt": "2026-12-11T18:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "Bangladesh in SA · 2nd T20I",
+   "name": "South Africa v Bangladesh",
+   "venue": "Willowmoore Park, Benoni",
+   "dt": "2026-12-12T14:30:00+02:00"
+  },
+  {
+   "s": "boxing",
+   "comp": "Light-heavyweight · card start",
+   "name": "Dmitry Bivol v Callum Smith",
+   "venue": "Yekaterinburg, Russia",
+   "dt": "2026-12-12T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Leeds United",
+   "venue": "Anfield, Liverpool",
+   "dt": "2026-12-12T17:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Big game",
+   "name": "Man City v Chelsea",
+   "venue": "Etihad Stadium, Manchester",
+   "dt": "2026-12-12T19:30:00+02:00"
+  },
+  {
+   "s": "boxing",
+   "comp": "Super-welterweight · card start",
+   "name": "Erislandy Lara v Tim Tszyu",
+   "venue": "Gold Coast, Australia",
+   "dt": "2026-12-13T01:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "Bangladesh in SA · 3rd T20I",
+   "name": "South Africa v Bangladesh",
+   "venue": "SuperSport Park, Centurion",
+   "dt": "2026-12-13T14:30:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga",
+   "name": "Real Madrid v Osasuna",
+   "venue": "Santiago Bernabéu",
+   "dt": "2026-12-13T22:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Carabao Cup · Quarter-final",
+   "name": "Liverpool v Bournemouth",
+   "venue": "Anfield, Liverpool",
+   "dt": "2026-12-16T22:00:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "England in SA · 1st Test (Day 1)",
+   "name": "South Africa v England",
+   "venue": "Wanderers, Johannesburg",
+   "dt": "2026-12-17T10:00:00+02:00",
+   "ends": "2026-12-21",
+   "span": true
+  },
+  {
+   "s": "boxing",
+   "comp": "Super-featherweight · card start",
+   "name": "Anthony Cacace v Nick Ball",
+   "venue": "SSE Arena, Belfast",
+   "dt": "2026-12-19T19:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Tottenham",
+   "venue": "Anfield, Liverpool",
+   "dt": "2026-12-19T19:30:00+02:00"
+  },
+  {
+   "s": "boxing",
+   "comp": "Card start",
+   "name": "Devin Haney v Paro",
+   "venue": "San Francisco, USA",
+   "dt": "2026-12-20T01:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Big game",
+   "name": "Arsenal v Man United",
+   "venue": "Emirates Stadium, London",
+   "dt": "2026-12-20T18:30:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga",
+   "name": "Deportivo La Coruña v Real Madrid",
+   "venue": "Riazor, A Coruña",
+   "dt": "2026-12-20T22:00:00+02:00"
+  },
+  {
+   "s": "boxing",
+   "comp": "Card start",
+   "name": "Jake Paul v Cédric Doumbé",
+   "venue": "Dubai, UAE",
+   "dt": "2026-12-25T01:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "England in SA · Boxing Day Test",
+   "name": "South Africa v England",
+   "venue": "SuperSport Park, Centurion",
+   "dt": "2026-12-26T10:00:00+02:00",
+   "ends": "2026-12-30",
+   "span": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Boxing Day",
+   "name": "Hull City v Liverpool",
+   "venue": "MKM Stadium, Hull",
+   "dt": "2026-12-26T19:30:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Aston Villa v Liverpool",
+   "venue": "Villa Park, Birmingham",
+   "dt": "2026-12-30T22:15:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Coventry City",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-01-02T17:00:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "England in SA · New Year's Test",
+   "name": "South Africa v England",
+   "venue": "Newlands, Cape Town",
+   "dt": "2027-01-03T10:30:00+02:00",
+   "ends": "2027-01-07",
+   "span": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga",
+   "name": "Real Madrid v Getafe",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-01-03T17:15:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Sunderland v Liverpool",
+   "venue": "Stadium of Light, Sunderland",
+   "dt": "2027-01-05T22:15:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "England in SA · 1st ODI",
+   "name": "South Africa v England",
+   "venue": "Boland Park, Paarl",
+   "dt": "2027-01-10T10:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 9/10 Jan",
+   "name": "Real Madrid v Levante",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-01-10T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "England in SA · 2nd ODI",
+   "name": "South Africa v England",
+   "venue": "Mangaung Oval, Bloemfontein",
+   "dt": "2027-01-13T13:30:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "England in SA · 3rd ODI",
+   "name": "South Africa v England",
+   "venue": "Mangaung Oval, Bloemfontein",
+   "dt": "2027-01-15T10:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Crystal Palace",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-01-16T17:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 16/17 Jan",
+   "name": "Málaga v Real Madrid",
+   "venue": "La Rosaleda, Málaga",
+   "dt": "2027-01-17T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "tennis",
+   "comp": "Next Grand Slam → Jan 2027",
+   "name": "Australian Open 2027",
+   "venue": "Melbourne Park, Australia",
+   "dt": "2027-01-18T09:00:00+02:00",
+   "ends": "2027-01-31",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · MD7",
+   "name": "Inter v Liverpool",
+   "venue": "San Siro, Milan",
+   "dt": "2027-01-19T22:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · MD7",
+   "name": "Real Madrid v LASK",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-01-19T22:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Manchester United v Liverpool",
+   "venue": "Old Trafford, Manchester",
+   "dt": "2027-01-24T18:30:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 23/24 Jan",
+   "name": "Real Madrid v Real Betis",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-01-24T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · MD8",
+   "name": "Liverpool v Lens",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-01-27T22:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · MD8",
+   "name": "Shakhtar Donetsk v Real Madrid",
+   "venue": "Venue TBC",
+   "dt": "2027-01-27T22:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Merseyside Derby",
+   "name": "Liverpool v Everton",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-01-30T14:30:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Big game",
+   "name": "Man City v Arsenal",
+   "venue": "Etihad Stadium, Manchester",
+   "dt": "2027-01-30T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 30/31 Jan",
+   "name": "Rayo Vallecano v Real Madrid",
+   "venue": "Estadio de Vallecas, Madrid",
+   "dt": "2027-01-31T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Supercopa de España · Semi-final (2/3 Feb)",
+   "name": "Real Madrid v Real Sociedad",
+   "venue": "Venue TBC",
+   "dt": "2027-02-02T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 1",
+   "name": "Ireland v England",
+   "venue": "Aviva Stadium, Dublin",
+   "dt": "2027-02-05T22:10:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 1",
+   "name": "Scotland v Italy",
+   "venue": "Murrayfield, Edinburgh",
+   "dt": "2027-02-06T16:10:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Arsenal v Liverpool",
+   "venue": "Emirates Stadium, London",
+   "dt": "2027-02-06T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 1",
+   "name": "France v Wales",
+   "venue": "Stade de France, Paris",
+   "dt": "2027-02-06T18:40:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Coventry City v Liverpool",
+   "venue": "Coventry Building Society Arena",
+   "dt": "2027-02-10T21:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 2",
+   "name": "Italy v Ireland",
+   "venue": "Stadio Olimpico, Rome",
+   "dt": "2027-02-13T16:10:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 2",
+   "name": "Scotland v Wales",
+   "venue": "Murrayfield, Edinburgh",
+   "dt": "2027-02-13T18:40:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 2 · Le Crunch",
+   "name": "England v France",
+   "venue": "Allianz Stadium, Twickenham",
+   "dt": "2027-02-14T17:10:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 13/14 Feb",
+   "name": "Real Madrid v Athletic Club",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-02-14T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "events",
+   "comp": "NFL",
+   "name": "Super Bowl LXI",
+   "venue": "SoFi Stadium, Inglewood, USA",
+   "dt": "2027-02-15T01:30:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 3",
+   "name": "Wales v Ireland",
+   "venue": "Principality Stadium, Cardiff",
+   "dt": "2027-02-20T16:10:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Hull City",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-02-20T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 3",
+   "name": "England v Italy",
+   "venue": "Allianz Stadium, Twickenham",
+   "dt": "2027-02-20T18:40:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 3",
+   "name": "France v Scotland",
+   "venue": "Stade de France, Paris",
+   "dt": "2027-02-21T17:10:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 20/21 Feb",
+   "name": "Sevilla v Real Madrid",
+   "venue": "Ramón Sánchez-Pizjuán, Seville",
+   "dt": "2027-02-21T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Tottenham v Liverpool",
+   "venue": "Tottenham Hotspur Stadium, London",
+   "dt": "2027-02-27T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "boxing",
+   "comp": "Welterweight · US night of 27 Feb",
+   "name": "Jaron Ennis v Kelly",
+   "venue": "Atlanta, USA",
+   "dt": "2027-02-28T04:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 27/28 Feb",
+   "name": "Real Madrid v Valencia",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-02-28T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Aston Villa",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-03-03T21:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 4",
+   "name": "Scotland v Ireland",
+   "venue": "Murrayfield, Edinburgh",
+   "dt": "2027-03-05T22:10:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 4",
+   "name": "Italy v France",
+   "venue": "Stadio Olimpico, Rome",
+   "dt": "2027-03-06T16:10:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Round 4",
+   "name": "Wales v England",
+   "venue": "Principality Stadium, Cardiff",
+   "dt": "2027-03-06T18:40:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 6/7 Mar",
+   "name": "Villarreal v Real Madrid",
+   "venue": "Estadio de la Cerámica, Villarreal",
+   "dt": "2027-03-07T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Super Saturday",
+   "name": "Italy v Wales",
+   "venue": "Stadio Olimpico, Rome",
+   "dt": "2027-03-13T16:10:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Ipswich Town",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-03-13T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Super Saturday",
+   "name": "England v Scotland",
+   "venue": "Allianz Stadium, Twickenham",
+   "dt": "2027-03-13T18:40:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Six Nations · Super Saturday",
+   "name": "Ireland v France",
+   "venue": "Aviva Stadium, Dublin",
+   "dt": "2027-03-13T22:10:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 13/14 Mar",
+   "name": "Real Madrid v Espanyol",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-03-14T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Fulham v Liverpool",
+   "venue": "Craven Cottage, London",
+   "dt": "2027-03-20T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 20/21 Mar",
+   "name": "Celta Vigo v Real Madrid",
+   "venue": "Balaídos, Vigo",
+   "dt": "2027-03-21T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Nations League · Quarter-final 1st leg",
+   "name": "Spain v France",
+   "venue": "Spain (venue TBC)",
+   "dt": "2027-03-25T21:45:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Nations League · Quarter-final 1st leg",
+   "name": "Norway v England",
+   "venue": "Norway (venue TBC)",
+   "dt": "2027-03-27T19:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Nations League · Quarter-final 2nd leg",
+   "name": "France v Spain",
+   "venue": "France (venue TBC)",
+   "dt": "2027-03-28T20:45:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Nations League · Quarter-final 2nd leg",
+   "name": "England v Norway",
+   "venue": "Wembley Stadium, London",
+   "dt": "2027-03-30T20:45:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · Madrid Derby · 3/4 Apr",
+   "name": "Real Madrid v Atlético Madrid",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-04-04T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "golf",
+   "comp": "Major → 11 Apr 2027",
+   "name": "The Masters",
+   "venue": "Augusta National GC, Georgia",
+   "dt": "2027-04-08T15:00:00+02:00",
+   "ends": "2027-04-11",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Newcastle United",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-04-10T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 10/11 Apr",
+   "name": "Osasuna v Real Madrid",
+   "venue": "El Sadar, Pamplona",
+   "dt": "2027-04-11T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Nottingham Forest v Liverpool",
+   "venue": "City Ground, Nottingham",
+   "dt": "2027-04-17T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 17/18 Apr",
+   "name": "Getafe v Real Madrid",
+   "venue": "Coliseum, Getafe",
+   "dt": "2027-04-18T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 20–22 Apr",
+   "name": "Real Madrid v Elche",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-04-21T21:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Leeds United v Liverpool",
+   "venue": "Elland Road, Leeds",
+   "dt": "2027-04-24T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Bledisloe Cup · Anzac Day Test",
+   "name": "Australia v New Zealand",
+   "venue": "Suncorp Stadium, Brisbane",
+   "dt": "2027-04-25T12:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Chelsea",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-05-01T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 1/2 May",
+   "name": "Levante v Real Madrid",
+   "venue": "Ciutat de València",
+   "dt": "2027-05-02T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Manchester City v Liverpool",
+   "venue": "Etihad Stadium, Manchester",
+   "dt": "2027-05-08T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · El Clásico · 8/9 May",
+   "name": "Real Madrid v Barcelona",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-05-09T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Liverpool v Brentford",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-05-15T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 15/16 May",
+   "name": "Real Madrid v Racing Santander",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-05-16T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "golf",
+   "comp": "Major → 23 May 2027",
+   "name": "PGA Championship",
+   "venue": "PGA Frisco (Fields Ranch East), Texas",
+   "dt": "2027-05-20T14:00:00+02:00",
+   "ends": "2027-05-23",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League",
+   "name": "Brighton v Liverpool",
+   "venue": "Amex Stadium, Brighton",
+   "dt": "2027-05-23T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · 22/23 May",
+   "name": "Alavés v Real Madrid",
+   "venue": "Mendizorroza, Vitoria",
+   "dt": "2027-05-23T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Final day",
+   "name": "Liverpool v Bournemouth",
+   "venue": "Anfield, Liverpool",
+   "dt": "2027-05-30T17:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "La Liga · Final day · 29/30 May",
+   "name": "Real Madrid v Deportivo La Coruña",
+   "venue": "Santiago Bernabéu",
+   "dt": "2027-05-30T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · Final",
+   "name": "UEFA Champions League Final",
+   "venue": "Estadio Metropolitano, Madrid",
+   "dt": "2027-06-05T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Nations League Finals → 13 Jun",
+   "name": "UEFA Nations League Finals",
+   "venue": "Host TBC · final 13 Jun",
+   "dt": "2027-06-09T20:45:00+02:00",
+   "ends": "2027-06-13",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "golf",
+   "comp": "Major → 20 Jun 2027",
+   "name": "US Open",
+   "venue": "Pebble Beach Golf Links, California",
+   "dt": "2027-06-17T16:00:00+02:00",
+   "ends": "2027-06-20",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Africa Cup of Nations → 17 Jul",
+   "name": "AFCON 2027 (PAMOJA)",
+   "venue": "Kenya · Uganda · Tanzania",
+   "dt": "2027-06-19T18:00:00+02:00",
+   "ends": "2027-07-17",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby Championship · Rd 1 (expected)",
+   "name": "All Blacks v South Africa",
+   "venue": "Eden Park, Auckland",
+   "dt": "2027-07-10T09:05:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "worlds",
+   "comp": "World Aquatics Championships · Swimming → 18 Jul",
+   "name": "World Swimming Championships",
+   "venue": "MVM Dome, Budapest, Hungary",
+   "dt": "2027-07-10T09:30:00+02:00",
+   "ends": "2027-07-18",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "golf",
+   "comp": "Major → 18 Jul 2027 · 155th Open",
+   "name": "The Open Championship",
+   "venue": "Old Course, St Andrews, Scotland",
+   "dt": "2027-07-15T07:30:00+02:00",
+   "ends": "2027-07-18",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby Championship · Rd 2 (expected)",
+   "name": "All Blacks v South Africa",
+   "venue": "One NZ Stadium (Te Kaha), Christchurch",
+   "dt": "2027-07-17T09:05:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "worlds",
+   "comp": "World Athletics Championships → 19 Sep",
+   "name": "World Athletics Championships",
+   "venue": "Beijing National Stadium (Bird's Nest), China",
+   "dt": "2027-09-10T12:33:00+02:00",
+   "ends": "2027-09-19",
+   "span": true
+  },
+  {
+   "s": "golf",
+   "comp": "Team · 100th anniversary → 19 Sep 2027",
+   "name": "Ryder Cup",
+   "venue": "Adare Manor, County Limerick, Ireland",
+   "dt": "2027-09-17T09:00:00+02:00",
+   "ends": "2027-09-19",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup warm-up",
+   "name": "Fiji v South Africa",
+   "venue": "Polytec Stadium, Gosford",
+   "dt": "2027-09-18T10:00:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Opening match",
+   "name": "Australia v Hong Kong China",
+   "venue": "Perth Stadium",
+   "dt": "2027-10-01T12:45:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "ICC Cricket World Cup → 21 Nov",
+   "name": "Cricket World Cup 2027",
+   "venue": "South Africa · Zimbabwe · Namibia",
+   "dt": "2027-10-02T10:30:00+02:00",
+   "ends": "2027-11-21",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Pool B",
+   "name": "South Africa v Italy",
+   "venue": "Adelaide Oval",
+   "dt": "2027-10-03T05:45:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Group stage",
+   "name": "South Africa v New Zealand",
+   "venue": "Newlands, Cape Town",
+   "dt": "2027-10-09T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Pool B",
+   "name": "South Africa v Georgia",
+   "venue": "Brisbane Stadium",
+   "dt": "2027-10-10T08:45:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Group stage",
+   "name": "India v Pakistan",
+   "venue": "Wanderers, Johannesburg",
+   "dt": "2027-10-10T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Pool B",
+   "name": "South Africa v Romania",
+   "venue": "Perth Stadium",
+   "dt": "2027-10-17T13:15:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Semi-finals → 6 Nov",
+   "name": "RWC Semi-finals",
+   "venue": "Stadium Australia, Sydney",
+   "dt": "2027-11-05T11:00:00+02:00",
+   "ends": "2027-11-06",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Final",
+   "name": "Rugby World Cup Final",
+   "venue": "Stadium Australia, Sydney",
+   "dt": "2027-11-13T11:00:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Final",
+   "name": "Cricket World Cup Final",
+   "venue": "Wanderers, Johannesburg",
+   "dt": "2027-11-21T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "olympics",
+   "comp": "Summer Olympics · Opening Ceremony → 30 Jul",
+   "name": "LA 2028 Olympic Games",
+   "venue": "Los Angeles, USA · 2028 Stadium & LA Memorial Coliseum",
+   "dt": "2028-07-15T02:00:00+02:00",
+   "ends": "2028-07-30",
+   "span": true
+  },
+  {
+   "s": "olympics",
+   "comp": "LA 2028 · Athletics → 30 Jul",
+   "name": "Olympic Athletics",
+   "venue": "LA Memorial Coliseum · track 15–24 Jul · marathons 29–30 Jul",
+   "dt": "2028-07-15T18:00:00+02:00",
+   "ends": "2028-07-30",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "olympics",
+   "comp": "LA 2028 · Swimming → 30 Jul",
+   "name": "Olympic Swimming",
+   "venue": "2028 Stadium (SoFi), Inglewood",
+   "dt": "2028-07-22T18:00:00+02:00",
+   "ends": "2028-07-30",
+   "span": true,
+   "tbc": true
+  },
+  {
+   "s": "worlds",
+   "comp": "World Aquatics Championships · Swimming",
+   "name": "World Swimming Championships 2029",
+   "venue": "Beijing, China",
+   "dt": "2029-07-01T12:00:00+02:00",
+   "dateTbc": true
+  },
+  {
+   "s": "worlds",
+   "comp": "World Athletics Championships",
+   "name": "World Athletics Championships 2029",
+   "venue": "Nairobi, Kenya · first ever in Africa",
+   "dt": "2029-09-01T12:00:00+02:00",
+   "dateTbc": true
+  },
+  {
+   "s": "olympics",
+   "comp": "Summer Olympics → 8 Aug 2032",
+   "name": "Brisbane 2032 Olympic Games",
+   "venue": "Brisbane, Australia · athletics & swimming schedule TBC",
+   "dt": "2032-07-23T12:00:00+02:00",
+   "ends": "2032-08-08",
+   "span": true,
+   "tbc": true
+  }
+ ]
+}
