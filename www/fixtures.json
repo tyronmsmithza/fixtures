@@ -1,42 +1,6 @@
 {
- "updated": "2026-12-06T13:30:00Z",
+ "updated": "2026-12-06T18:51:46Z",
  "events": [
-  {
-   "s": "f1",
-   "comp": "Formula 1 · Round 25 · Finale",
-   "name": "Abu Dhabi Grand Prix",
-   "venue": "Yas Marina Circuit",
-   "dt": "2026-12-06T15:00:00+02:00",
-   "sessions": [
-    {
-     "nm": "Practice 1",
-     "day": "Fri",
-     "time": "11:30"
-    },
-    {
-     "nm": "Practice 2",
-     "day": "Fri",
-     "time": "15:00"
-    },
-    {
-     "nm": "Practice 3",
-     "day": "Sat",
-     "time": "12:30"
-    },
-    {
-     "nm": "Qualifying",
-     "day": "Sat",
-     "time": "16:00",
-     "key": false
-    },
-    {
-     "nm": "Race",
-     "day": "Sun",
-     "time": "15:00",
-     "key": true
-    }
-   ]
-  },
   {
    "s": "cricket",
    "comp": "Bangladesh in SA · 3rd ODI",
@@ -46,16 +10,23 @@
   },
   {
    "s": "football",
-   "comp": "Champions League · MD6",
-   "name": "Liverpool v Porto",
-   "venue": "Anfield, Liverpool",
-   "dt": "2026-12-09T22:00:00+02:00"
+   "comp": "Champions League · MD6 · Big game",
+   "name": "Barcelona v Man City",
+   "venue": "Spotify Camp Nou, Barcelona",
+   "dt": "2026-12-08T22:00:00+02:00"
   },
   {
    "s": "football",
    "comp": "Champions League · MD6",
    "name": "Arsenal v Real Madrid",
    "venue": "Emirates Stadium, London",
+   "dt": "2026-12-09T22:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · MD6",
+   "name": "Liverpool v Porto",
+   "venue": "Anfield, Liverpool",
    "dt": "2026-12-09T22:00:00+02:00"
   },
   {
@@ -67,10 +38,10 @@
   },
   {
    "s": "boxing",
-   "comp": "Heavyweight · WBA super title · card start",
+   "comp": "Heavyweight · WBA 'super' title · ring walk ~01:00 UK",
    "name": "Tyson Fury v Anthony Joshua",
    "venue": "Principality Stadium, Cardiff",
-   "dt": "2026-12-11T18:00:00+02:00",
+   "dt": "2026-12-12T03:00:00+02:00",
    "tbc": true
   },
   {
@@ -79,14 +50,6 @@
    "name": "South Africa v Bangladesh",
    "venue": "Willowmoore Park, Benoni",
    "dt": "2026-12-12T14:30:00+02:00"
-  },
-  {
-   "s": "boxing",
-   "comp": "Light-heavyweight · card start",
-   "name": "Dmitry Bivol v Callum Smith",
-   "venue": "Yekaterinburg, Russia",
-   "dt": "2026-12-12T16:00:00+02:00",
-   "tbc": true
   },
   {
    "s": "football",
@@ -104,10 +67,18 @@
   },
   {
    "s": "boxing",
-   "comp": "Super-welterweight · card start",
+   "comp": "Light-heavyweight · IBF/WBA/WBO titles · time tbc",
+   "name": "Dmitry Bivol v Callum Smith",
+   "venue": "UMMC Arena, Yekaterinburg, Russia",
+   "dt": "2026-12-12T20:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "boxing",
+   "comp": "Middleweight · WBA title · PPV main card",
    "name": "Erislandy Lara v Tim Tszyu",
-   "venue": "Gold Coast, Australia",
-   "dt": "2026-12-13T01:30:00+02:00",
+   "venue": "Cbus Super Stadium, Gold Coast",
+   "dt": "2026-12-13T04:00:00+02:00",
    "tbc": true
   },
   {
@@ -121,7 +92,7 @@
    "s": "football",
    "comp": "La Liga",
    "name": "Real Madrid v Osasuna",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2026-12-13T22:00:00+02:00"
   },
   {
@@ -133,20 +104,19 @@
   },
   {
    "s": "cricket",
-   "comp": "England in SA · 1st Test (Day 1)",
+   "comp": "England in SA · 1st Test",
    "name": "South Africa v England",
    "venue": "Wanderers, Johannesburg",
    "dt": "2026-12-17T10:00:00+02:00",
-   "ends": "2026-12-21",
-   "span": true
+   "span": true,
+   "ends": "2026-12-21"
   },
   {
-   "s": "boxing",
-   "comp": "Super-featherweight · card start",
-   "name": "Anthony Cacace v Nick Ball",
-   "venue": "SSE Arena, Belfast",
-   "dt": "2026-12-19T19:00:00+02:00",
-   "tbc": true
+   "s": "football",
+   "comp": "Copa del Rey · Round of 32",
+   "name": "Real Ávila v Real Madrid",
+   "venue": "Estadio Municipal Adolfo Suárez, Ávila",
+   "dt": "2026-12-17T22:00:00+02:00"
   },
   {
    "s": "football",
@@ -157,10 +127,18 @@
   },
   {
    "s": "boxing",
-   "comp": "Card start",
-   "name": "Devin Haney v Paro",
-   "venue": "San Francisco, USA",
-   "dt": "2026-12-20T01:00:00+02:00",
+   "comp": "Super-featherweight · WBA title · ring walk",
+   "name": "Anthony Cacace v Nick Ball",
+   "venue": "The O2, Belfast",
+   "dt": "2026-12-20T00:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "boxing",
+   "comp": "Welterweight · IBF/WBO unification · main card",
+   "name": "Devin Haney v Liam Paro",
+   "venue": "Chase Center, San Francisco",
+   "dt": "2026-12-20T03:00:00+02:00",
    "tbc": true
   },
   {
@@ -179,20 +157,20 @@
   },
   {
    "s": "boxing",
-   "comp": "Card start",
+   "comp": "Cruiserweight · main card",
    "name": "Jake Paul v Cédric Doumbé",
-   "venue": "Dubai, UAE",
-   "dt": "2026-12-25T01:00:00+02:00",
+   "venue": "Coca-Cola Arena, Dubai",
+   "dt": "2026-12-24T21:00:00+02:00",
    "tbc": true
   },
   {
    "s": "cricket",
-   "comp": "England in SA · Boxing Day Test",
+   "comp": "England in SA · 2nd Test (Boxing Day)",
    "name": "South Africa v England",
    "venue": "SuperSport Park, Centurion",
    "dt": "2026-12-26T10:00:00+02:00",
-   "ends": "2026-12-30",
-   "span": true
+   "span": true,
+   "ends": "2026-12-30"
   },
   {
    "s": "football",
@@ -217,19 +195,26 @@
   },
   {
    "s": "cricket",
-   "comp": "England in SA · New Year's Test",
+   "comp": "England in SA · 3rd Test (New Year)",
    "name": "South Africa v England",
    "venue": "Newlands, Cape Town",
    "dt": "2027-01-03T10:30:00+02:00",
-   "ends": "2027-01-07",
-   "span": true
+   "span": true,
+   "ends": "2027-01-07"
   },
   {
    "s": "football",
    "comp": "La Liga",
    "name": "Real Madrid v Getafe",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-01-03T17:15:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Big game",
+   "name": "Man City v Tottenham",
+   "venue": "Etihad Stadium, Manchester",
+   "dt": "2027-01-03T18:30:00+02:00"
   },
   {
    "s": "football",
@@ -237,6 +222,22 @@
    "name": "Sunderland v Liverpool",
    "venue": "Stadium of Light, Sunderland",
    "dt": "2027-01-05T22:15:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Copa del Rey · Round of 16 · 5–7 Jan (if through)",
+   "name": "Real Madrid v TBC (Copa del Rey R16)",
+   "venue": "Venue TBC",
+   "dt": "2027-01-06T22:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "FA Cup · 3rd round · 8–11 Jan",
+   "name": "Liverpool v TBD (draw Mon 7 Dec)",
+   "venue": "Venue TBC",
+   "dt": "2027-01-09T17:00:00+02:00",
+   "tbc": true
   },
   {
    "s": "cricket",
@@ -249,7 +250,7 @@
    "s": "football",
    "comp": "La Liga · 9/10 Jan",
    "name": "Real Madrid v Levante",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-01-10T21:00:00+02:00",
    "tbc": true
   },
@@ -259,6 +260,14 @@
    "name": "South Africa v England",
    "venue": "Mangaung Oval, Bloemfontein",
    "dt": "2027-01-13T13:30:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Carabao Cup · Semi-final 1st leg · w/c 11 Jan",
+   "name": "Liverpool v TBD (if through vs Bournemouth)",
+   "venue": "Venue TBC",
+   "dt": "2027-01-13T22:00:00+02:00",
+   "tbc": true
   },
   {
    "s": "cricket",
@@ -275,21 +284,21 @@
    "dt": "2027-01-16T17:00:00+02:00"
   },
   {
+   "s": "tennis",
+   "comp": "Grand Slam → 31 Jan 2027",
+   "name": "Australian Open 2027",
+   "venue": "Melbourne Park, Melbourne",
+   "dt": "2027-01-17T02:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-01-31"
+  },
+  {
    "s": "football",
    "comp": "La Liga · 16/17 Jan",
    "name": "Málaga v Real Madrid",
    "venue": "La Rosaleda, Málaga",
    "dt": "2027-01-17T21:00:00+02:00",
-   "tbc": true
-  },
-  {
-   "s": "tennis",
-   "comp": "Next Grand Slam → Jan 2027",
-   "name": "Australian Open 2027",
-   "venue": "Melbourne Park, Australia",
-   "dt": "2027-01-18T09:00:00+02:00",
-   "ends": "2027-01-31",
-   "span": true,
    "tbc": true
   },
   {
@@ -303,13 +312,29 @@
    "s": "football",
    "comp": "Champions League · MD7",
    "name": "Real Madrid v LASK",
-   "venue": "Santiago Bernabéu",
-   "dt": "2027-01-19T22:00:00+02:00",
-   "tbc": true
+   "venue": "Santiago Bernabéu, Madrid",
+   "dt": "2027-01-19T22:00:00+02:00"
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Champions League · MD7 · Big game",
+   "name": "Man United v Bayern Munich",
+   "venue": "Old Trafford, Manchester",
+   "dt": "2027-01-20T22:00:00+02:00"
+  },
+  {
+   "s": "golf",
+   "comp": "DP World Tour · Rolex Series → 24 Jan 2027",
+   "name": "Hero Dubai Desert Classic",
+   "venue": "Emirates GC, Dubai",
+   "dt": "2027-01-21T05:30:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-01-24"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Big game",
    "name": "Manchester United v Liverpool",
    "venue": "Old Trafford, Manchester",
    "dt": "2027-01-24T18:30:00+02:00"
@@ -318,7 +343,7 @@
    "s": "football",
    "comp": "La Liga · 23/24 Jan",
    "name": "Real Madrid v Real Betis",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-01-24T21:00:00+02:00",
    "tbc": true
   },
@@ -333,8 +358,15 @@
    "s": "football",
    "comp": "Champions League · MD8",
    "name": "Shakhtar Donetsk v Real Madrid",
-   "venue": "Venue TBC",
-   "dt": "2027-01-27T22:00:00+02:00",
+   "venue": "Stamford Bridge, London",
+   "dt": "2027-01-27T22:00:00+02:00"
+  },
+  {
+   "s": "tennis",
+   "comp": "Australian Open · Women's singles final",
+   "name": "Australian Open women's final",
+   "venue": "Rod Laver Arena, Melbourne",
+   "dt": "2027-01-30T10:30:00+02:00",
    "tbc": true
   },
   {
@@ -345,12 +377,27 @@
    "dt": "2027-01-30T14:30:00+02:00"
   },
   {
+   "s": "boxing",
+   "comp": "Heavyweight · WBO title · UK night of 30 Jan · ring walk",
+   "name": "Daniel Dubois v Joseph Parker",
+   "venue": "Co-op Live, Manchester",
+   "dt": "2027-01-31T00:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "tennis",
+   "comp": "Australian Open · Men's singles final",
+   "name": "Australian Open men's final",
+   "venue": "Rod Laver Arena, Melbourne",
+   "dt": "2027-01-31T10:30:00+02:00",
+   "tbc": true
+  },
+  {
    "s": "football",
    "comp": "Premier League · Big game",
    "name": "Man City v Arsenal",
    "venue": "Etihad Stadium, Manchester",
-   "dt": "2027-01-30T17:00:00+02:00",
-   "tbc": true
+   "dt": "2027-01-31T18:30:00+02:00"
   },
   {
    "s": "football",
@@ -362,10 +409,17 @@
   },
   {
    "s": "football",
-   "comp": "Supercopa de España · Semi-final (2/3 Feb)",
-   "name": "Real Madrid v Real Sociedad",
+   "comp": "Supercopa de España · Semi-final",
+   "name": "Real Sociedad v Real Madrid",
+   "venue": "Tüpraş Stadium, Istanbul",
+   "dt": "2027-02-03T21:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Carabao Cup · Semi-final 2nd leg · w/c 1 Feb",
+   "name": "Liverpool v TBD (if through)",
    "venue": "Venue TBC",
-   "dt": "2027-02-02T21:00:00+02:00",
+   "dt": "2027-02-03T22:00:00+02:00",
    "tbc": true
   },
   {
@@ -384,9 +438,17 @@
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · Big game · 6/7 Feb",
    "name": "Arsenal v Liverpool",
    "venue": "Emirates Stadium, London",
+   "dt": "2027-02-06T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Big game · 6/7 Feb",
+   "name": "Man United v Chelsea",
+   "venue": "Old Trafford, Manchester",
    "dt": "2027-02-06T17:00:00+02:00",
    "tbc": true
   },
@@ -399,10 +461,25 @@
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Supercopa de España · Final",
+   "name": "Supercopa Final (Barça/Atlético v Real Sociedad/Real Madrid)",
+   "venue": "RAMS Park, Istanbul",
+   "dt": "2027-02-06T21:00:00+02:00"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · midweek 9/10 Feb",
    "name": "Coventry City v Liverpool",
-   "venue": "Coventry Building Society Arena",
-   "dt": "2027-02-10T21:30:00+02:00",
+   "venue": "Coventry Building Society Arena, Coventry",
+   "dt": "2027-02-10T22:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Big game · midweek 9/10 Feb",
+   "name": "Tottenham v Man City",
+   "venue": "Tottenham Hotspur Stadium, London",
+   "dt": "2027-02-10T22:00:00+02:00",
    "tbc": true
   },
   {
@@ -430,7 +507,7 @@
    "s": "football",
    "comp": "La Liga · 13/14 Feb",
    "name": "Real Madrid v Athletic Club",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-02-14T21:00:00+02:00",
    "tbc": true
   },
@@ -439,7 +516,18 @@
    "comp": "NFL",
    "name": "Super Bowl LXI",
    "venue": "SoFi Stadium, Inglewood, USA",
-   "dt": "2027-02-15T01:30:00+02:00"
+   "dt": "2027-02-15T01:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · Knockout play-offs → 24 Feb",
+   "name": "Champions League knockout play-offs (both legs)",
+   "venue": "Various",
+   "dt": "2027-02-16T22:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-02-24"
   },
   {
    "s": "rugby",
@@ -450,7 +538,7 @@
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · 20/21 Feb",
    "name": "Liverpool v Hull City",
    "venue": "Anfield, Liverpool",
    "dt": "2027-02-20T17:00:00+02:00",
@@ -479,8 +567,26 @@
    "tbc": true
   },
   {
+   "s": "golf",
+   "comp": "DP World Tour → 28 Feb 2027",
+   "name": "Alfred Dunhill Championship",
+   "venue": "Durban Country Club, Durban",
+   "dt": "2027-02-25T07:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-02-28"
+  },
+  {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · Big game · 27/28 Feb",
+   "name": "Man United v Arsenal",
+   "venue": "Old Trafford, Manchester",
+   "dt": "2027-02-27T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · 27/28 Feb",
    "name": "Tottenham v Liverpool",
    "venue": "Tottenham Hotspur Stadium, London",
    "dt": "2027-02-27T17:00:00+02:00",
@@ -488,9 +594,9 @@
   },
   {
    "s": "boxing",
-   "comp": "Welterweight · US night of 27 Feb",
-   "name": "Jaron Ennis v Kelly",
-   "venue": "Atlanta, USA",
+   "comp": "Super-welterweight · WBA/WBO/IBF unification · US night of 27 Feb",
+   "name": "Jaron Ennis v Josh Kelly",
+   "venue": "State Farm Arena, Atlanta",
    "dt": "2027-02-28T04:00:00+02:00",
    "tbc": true
   },
@@ -498,17 +604,37 @@
    "s": "football",
    "comp": "La Liga · 27/28 Feb",
    "name": "Real Madrid v Valencia",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-02-28T21:00:00+02:00",
    "tbc": true
   },
   {
+   "s": "cricket",
+   "comp": "South Africa in Sri Lanka · 1st Test (WTC) · dates provisional",
+   "name": "Sri Lanka v South Africa",
+   "venue": "Galle International Stadium, Galle",
+   "dt": "2027-03-03T06:30:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-03-07"
+  },
+  {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · midweek 2/3 Mar",
    "name": "Liverpool v Aston Villa",
    "venue": "Anfield, Liverpool",
-   "dt": "2027-03-03T21:30:00+02:00",
+   "dt": "2027-03-03T22:00:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "golf",
+   "comp": "DP World Tour → 7 Mar 2027",
+   "name": "Investec South African Open",
+   "venue": "Stellenbosch GC, Stellenbosch",
+   "dt": "2027-03-04T07:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-03-07"
   },
   {
    "s": "rugby",
@@ -532,12 +658,78 @@
    "dt": "2027-03-06T18:40:00+02:00"
   },
   {
+   "s": "motogp",
+   "comp": "MotoGP · Round 1 · Season opener",
+   "name": "Thailand Grand Prix",
+   "venue": "Chang International Circuit, Buriram",
+   "dt": "2027-03-07T10:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "05:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "10:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "10:00",
+     "key": true
+    }
+   ]
+  },
+  {
    "s": "football",
    "comp": "La Liga · 6/7 Mar",
    "name": "Villarreal v Real Madrid",
    "venue": "Estadio de la Cerámica, Villarreal",
    "dt": "2027-03-07T21:00:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · Round of 16 → 17 Mar",
+   "name": "Champions League Round of 16 (both legs)",
+   "venue": "Various",
+   "dt": "2027-03-09T22:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-03-17"
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · Round of 16 · 1st leg · 9/10 Mar",
+   "name": "Liverpool v TBD (if qualified)",
+   "venue": "Venue TBC",
+   "dt": "2027-03-09T22:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "South Africa in Sri Lanka · 2nd Test (WTC) · dates provisional",
+   "name": "Sri Lanka v South Africa",
+   "venue": "Pallekele International Cricket Stadium, Kandy",
+   "dt": "2027-03-11T06:30:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-03-15"
+  },
+  {
+   "s": "golf",
+   "comp": "DP World Tour → 14 Mar 2027",
+   "name": "Joburg Open",
+   "venue": "Randpark GC, Johannesburg",
+   "dt": "2027-03-11T07:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-03-14"
   },
   {
    "s": "rugby",
@@ -548,7 +740,15 @@
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · Big game · 13/14 Mar",
+   "name": "Chelsea v Arsenal",
+   "venue": "Stamford Bridge, London",
+   "dt": "2027-03-13T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · 13/14 Mar",
    "name": "Liverpool v Ipswich Town",
    "venue": "Anfield, Liverpool",
    "dt": "2027-03-13T17:00:00+02:00",
@@ -569,20 +769,156 @@
    "dt": "2027-03-13T22:10:00+02:00"
   },
   {
+   "s": "f1",
+   "comp": "Formula 1 · Round 1 · Season opener",
+   "name": "Bahrain Grand Prix",
+   "venue": "Bahrain International Circuit, Sakhir",
+   "dt": "2027-03-14T17:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "13:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "17:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "14:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "18:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "17:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 2",
+   "name": "Qatar Grand Prix",
+   "venue": "Lusail International Circuit, Lusail",
+   "dt": "2027-03-14T19:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "14:40",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "19:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "19:00",
+     "key": true
+    }
+   ]
+  },
+  {
    "s": "football",
    "comp": "La Liga · 13/14 Mar",
    "name": "Real Madrid v Espanyol",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-03-14T21:00:00+02:00",
    "tbc": true
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Champions League · Round of 16 · 2nd leg · 16/17 Mar",
+   "name": "Liverpool v TBD (if qualified)",
+   "venue": "Venue TBC",
+   "dt": "2027-03-16T22:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cycling",
+   "comp": "Cycling · Monument",
+   "name": "Milan–San Remo",
+   "venue": "Pavia → Sanremo, Italy",
+   "dt": "2027-03-20T11:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · 20/21 Mar",
    "name": "Fulham v Liverpool",
    "venue": "Craven Cottage, London",
    "dt": "2027-03-20T17:00:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Manchester Derby · 20/21 Mar",
+   "name": "Man City v Man United",
+   "venue": "Etihad Stadium, Manchester",
+   "dt": "2027-03-20T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Carabao Cup · Final",
+   "name": "Carabao Cup Final",
+   "venue": "Wembley Stadium, London",
+   "dt": "2027-03-21T18:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 2",
+   "name": "Saudi Arabian Grand Prix",
+   "venue": "Jeddah Corniche Circuit, Jeddah",
+   "dt": "2027-03-21T19:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "15:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "19:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "15:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "19:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "19:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "football",
@@ -597,21 +933,34 @@
    "comp": "Nations League · Quarter-final 1st leg",
    "name": "Spain v France",
    "venue": "Spain (venue TBC)",
-   "dt": "2027-03-25T21:45:00+02:00"
+   "dt": "2027-03-25T21:45:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Euro 2028 qualifying → 16 Nov",
+   "name": "Euro 2028 qualifiers begin",
+   "venue": "Various",
+   "dt": "2027-03-26T21:45:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-11-16"
   },
   {
    "s": "football",
    "comp": "Nations League · Quarter-final 1st leg",
    "name": "Norway v England",
    "venue": "Norway (venue TBC)",
-   "dt": "2027-03-27T19:00:00+02:00"
+   "dt": "2027-03-27T19:00:00+02:00",
+   "tbc": true
   },
   {
    "s": "football",
    "comp": "Nations League · Quarter-final 2nd leg",
    "name": "France v Spain",
    "venue": "France (venue TBC)",
-   "dt": "2027-03-28T20:45:00+02:00"
+   "dt": "2027-03-28T20:45:00+02:00",
+   "tbc": true
   },
   {
    "s": "football",
@@ -622,12 +971,97 @@
    "tbc": true
   },
   {
+   "s": "f1",
+   "comp": "Formula 1 · Round 3",
+   "name": "Australian Grand Prix",
+   "venue": "Albert Park Circuit, Melbourne",
+   "dt": "2027-04-04T07:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "01:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "05:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "01:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "05:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "07:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cycling",
+   "comp": "Cycling · Monument",
+   "name": "Tour of Flanders",
+   "venue": "Flanders → Oudenaarde, Belgium",
+   "dt": "2027-04-04T10:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 3",
+   "name": "Brazilian Grand Prix",
+   "venue": "Autódromo Internacional Ayrton Senna, Goiânia",
+   "dt": "2027-04-04T20:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "15:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "20:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "20:00",
+     "key": true
+    }
+   ]
+  },
+  {
    "s": "football",
    "comp": "La Liga · Madrid Derby · 3/4 Apr",
    "name": "Real Madrid v Atlético Madrid",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-04-04T21:00:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Champions League · Quarter-finals → 14 Apr",
+   "name": "Champions League quarter-finals (both legs)",
+   "venue": "Various",
+   "dt": "2027-04-06T21:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-04-14"
   },
   {
    "s": "golf",
@@ -635,17 +1069,92 @@
    "name": "The Masters",
    "venue": "Augusta National GC, Georgia",
    "dt": "2027-04-08T15:00:00+02:00",
-   "ends": "2027-04-11",
+   "tbc": true,
    "span": true,
-   "tbc": true
+   "ends": "2027-04-11"
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · 10/11 Apr",
    "name": "Liverpool v Newcastle United",
    "venue": "Anfield, Liverpool",
    "dt": "2027-04-10T16:00:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 4",
+   "name": "Japanese Grand Prix",
+   "venue": "Suzuka Circuit, Suzuka",
+   "dt": "2027-04-11T07:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "04:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "08:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "04:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "08:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "07:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cycling",
+   "comp": "Cycling · Monument",
+   "name": "Paris–Roubaix",
+   "venue": "Compiègne → Roubaix Velodrome, France",
+   "dt": "2027-04-11T11:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 4",
+   "name": "Argentine Grand Prix",
+   "venue": "Autódromo Oscar y Juan Gálvez, Buenos Aires",
+   "dt": "2027-04-11T20:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "15:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "20:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "20:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "football",
@@ -657,11 +1166,48 @@
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · 17/18 Apr",
    "name": "Nottingham Forest v Liverpool",
    "venue": "City Ground, Nottingham",
    "dt": "2027-04-17T16:00:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 5",
+   "name": "Chinese Grand Prix",
+   "venue": "Shanghai International Circuit, Shanghai",
+   "dt": "2027-04-18T09:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "05:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "09:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "05:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "09:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "09:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "football",
@@ -675,16 +1221,40 @@
    "s": "football",
    "comp": "La Liga · 20–22 Apr",
    "name": "Real Madrid v Elche",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-04-21T21:30:00+02:00",
    "tbc": true
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · Big game · 24/25 Apr",
+   "name": "Chelsea v Man City",
+   "venue": "Stamford Bridge, London",
+   "dt": "2027-04-24T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · 24/25 Apr",
    "name": "Leeds United v Liverpool",
    "venue": "Elland Road, Leeds",
    "dt": "2027-04-24T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Copa del Rey · Final",
+   "name": "Copa del Rey Final",
+   "venue": "Estadio de La Cartuja, Seville",
+   "dt": "2027-04-24T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cycling",
+   "comp": "Cycling · Monument",
+   "name": "Liège–Bastogne–Liège",
+   "venue": "Liège, Belgium",
+   "dt": "2027-04-25T10:00:00+02:00",
    "tbc": true
   },
   {
@@ -696,8 +1266,54 @@
    "tbc": true
   },
   {
+   "s": "motogp",
+   "comp": "MotoGP · Round 5",
+   "name": "Grand Prix of the Americas",
+   "venue": "Circuit of the Americas, Austin",
+   "dt": "2027-04-25T22:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "17:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "22:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "22:00",
+     "key": true
+    }
+   ]
+  },
+  {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Champions League · Semi-finals → 5 May",
+   "name": "Champions League semi-finals (both legs)",
+   "venue": "Various",
+   "dt": "2027-04-27T21:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-05-05"
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · North London Derby · 1/2 May",
+   "name": "Arsenal v Tottenham",
+   "venue": "Emirates Stadium, London",
+   "dt": "2027-05-01T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "football",
+   "comp": "Premier League · Big game · 1/2 May",
    "name": "Liverpool v Chelsea",
    "venue": "Anfield, Liverpool",
    "dt": "2027-05-01T16:00:00+02:00",
@@ -707,13 +1323,60 @@
    "s": "football",
    "comp": "La Liga · 1/2 May",
    "name": "Levante v Real Madrid",
-   "venue": "Ciutat de València",
+   "venue": "Ciutat de València, Valencia",
    "dt": "2027-05-02T21:00:00+02:00",
    "tbc": true
   },
   {
+   "s": "f1",
+   "comp": "Formula 1 · Round 6",
+   "name": "Miami Grand Prix",
+   "venue": "Miami International Autodrome, Miami Gardens",
+   "dt": "2027-05-02T22:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "18:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "22:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "18:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "22:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "22:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cycling",
+   "comp": "Giro d'Italia · Grand Tour → 30 May",
+   "name": "Giro d'Italia",
+   "venue": "Trieste → Rome, Italy · Grande Partenza Trieste",
+   "dt": "2027-05-08T13:00:00+02:00",
+   "span": true,
+   "ends": "2027-05-30",
+   "tbc": true
+  },
+  {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · Big game · 8/9 May",
    "name": "Manchester City v Liverpool",
    "venue": "Etihad Stadium, Manchester",
    "dt": "2027-05-08T16:00:00+02:00",
@@ -721,25 +1384,89 @@
   },
   {
    "s": "football",
+   "comp": "Premier League · Big game · 8/9 May",
+   "name": "Tottenham v Chelsea",
+   "venue": "Tottenham Hotspur Stadium, London",
+   "dt": "2027-05-08T16:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 6",
+   "name": "Spanish Grand Prix",
+   "venue": "Circuito de Jerez–Ángel Nieto, Jerez",
+   "dt": "2027-05-09T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "football",
    "comp": "La Liga · El Clásico · 8/9 May",
    "name": "Real Madrid v Barcelona",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-05-09T21:00:00+02:00",
    "tbc": true
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · 15/16 May",
    "name": "Liverpool v Brentford",
    "venue": "Anfield, Liverpool",
    "dt": "2027-05-15T16:00:00+02:00",
    "tbc": true
   },
   {
+   "s": "motogp",
+   "comp": "MotoGP · Round 7",
+   "name": "French Grand Prix",
+   "venue": "Bugatti Circuit, Le Mans",
+   "dt": "2027-05-16T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
    "s": "football",
    "comp": "La Liga · 15/16 May",
    "name": "Real Madrid v Racing Santander",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-05-16T21:00:00+02:00",
    "tbc": true
   },
@@ -749,16 +1476,26 @@
    "name": "PGA Championship",
    "venue": "PGA Frisco (Fields Ranch East), Texas",
    "dt": "2027-05-20T14:00:00+02:00",
-   "ends": "2027-05-23",
+   "tbc": true,
    "span": true,
-   "tbc": true
+   "ends": "2027-05-23"
+  },
+  {
+   "s": "tennis",
+   "comp": "Grand Slam → 6 Jun 2027",
+   "name": "Roland Garros 2027",
+   "venue": "Stade Roland Garros, Paris",
+   "dt": "2027-05-23T11:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-06-06"
   },
   {
    "s": "football",
-   "comp": "Premier League",
+   "comp": "Premier League · Sun 23 May",
    "name": "Brighton v Liverpool",
    "venue": "Amex Stadium, Brighton",
-   "dt": "2027-05-23T17:00:00+02:00",
+   "dt": "2027-05-23T16:00:00+02:00",
    "tbc": true
   },
   {
@@ -768,6 +1505,73 @@
    "venue": "Mendizorroza, Vitoria",
    "dt": "2027-05-23T21:00:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 7",
+   "name": "Canadian Grand Prix",
+   "venue": "Circuit Gilles Villeneuve, Montreal",
+   "dt": "2027-05-23T22:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "18:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "22:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "18:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "22:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "22:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 8",
+   "name": "Italian Grand Prix",
+   "venue": "Mugello Circuit, Scarperia",
+   "dt": "2027-05-30T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "football",
@@ -780,8 +1584,24 @@
    "s": "football",
    "comp": "La Liga · Final day · 29/30 May",
    "name": "Real Madrid v Deportivo La Coruña",
-   "venue": "Santiago Bernabéu",
+   "venue": "Santiago Bernabéu, Madrid",
    "dt": "2027-05-30T21:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "events",
+   "comp": "NBA · June, exact dates tbc",
+   "name": "NBA Finals 2027 · Game 1",
+   "venue": "TBC, USA",
+   "dt": "2027-06-04T02:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "tennis",
+   "comp": "Roland Garros · Women's singles final",
+   "name": "Roland Garros women's final",
+   "venue": "Court Philippe-Chatrier, Paris",
+   "dt": "2027-06-05T15:00:00+02:00",
    "tbc": true
   },
   {
@@ -789,7 +1609,54 @@
    "comp": "Champions League · Final",
    "name": "UEFA Champions League Final",
    "venue": "Estadio Metropolitano, Madrid",
-   "dt": "2027-06-05T21:00:00+02:00",
+   "dt": "2027-06-05T18:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 8",
+   "name": "Monaco Grand Prix",
+   "venue": "Circuit de Monaco, Monte Carlo",
+   "dt": "2027-06-06T15:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "12:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "16:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "12:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "tennis",
+   "comp": "Roland Garros · Men's singles final",
+   "name": "Roland Garros men's final",
+   "venue": "Court Philippe-Chatrier, Paris",
+   "dt": "2027-06-06T15:00:00+02:00",
    "tbc": true
   },
   {
@@ -797,10 +1664,38 @@
    "comp": "Nations League Finals → 13 Jun",
    "name": "UEFA Nations League Finals",
    "venue": "Host TBC · final 13 Jun",
-   "dt": "2027-06-09T20:45:00+02:00",
+   "dt": "2027-06-09T21:00:00+02:00",
+   "tbc": true,
    "ends": "2027-06-13",
-   "span": true,
-   "tbc": true
+   "span": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 9",
+   "name": "Catalan Grand Prix",
+   "venue": "Circuit de Barcelona-Catalunya, Montmeló",
+   "dt": "2027-06-13T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "golf",
@@ -808,9 +1703,9 @@
    "name": "US Open",
    "venue": "Pebble Beach Golf Links, California",
    "dt": "2027-06-17T16:00:00+02:00",
-   "ends": "2027-06-20",
+   "tbc": true,
    "span": true,
-   "tbc": true
+   "ends": "2027-06-20"
   },
   {
    "s": "football",
@@ -818,17 +1713,160 @@
    "name": "AFCON 2027 (PAMOJA)",
    "venue": "Kenya · Uganda · Tanzania",
    "dt": "2027-06-19T18:00:00+02:00",
+   "tbc": true,
    "ends": "2027-07-17",
+   "span": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 9",
+   "name": "Portuguese Grand Prix",
+   "venue": "Algarve International Circuit, Portimão",
+   "dt": "2027-06-20T16:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "14:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "18:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "13:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "17:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "16:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "football",
+   "comp": "Women's World Cup → 25 Jul",
+   "name": "FIFA Women's World Cup 2027",
+   "venue": "Brazil · final at Maracanã, Rio de Janeiro",
+   "dt": "2027-06-24T22:00:00+02:00",
+   "tbc": true,
+   "ends": "2027-07-25",
+   "span": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 10",
+   "name": "Dutch TT",
+   "venue": "TT Circuit Assen, Assen",
+   "dt": "2027-06-27T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "tennis",
+   "comp": "Grand Slam → 11 Jul 2027",
+   "name": "Wimbledon 2027",
+   "venue": "All England Club, London",
+   "dt": "2027-06-28T12:00:00+02:00",
+   "tbc": true,
    "span": true,
+   "ends": "2027-07-11"
+  },
+  {
+   "s": "cycling",
+   "comp": "Tour de France · Grand Tour → 25 Jul",
+   "name": "Tour de France",
+   "venue": "Edinburgh → Paris · Grand Départ Edinburgh, stages 1–3 in Scotland, England & Wales",
+   "dt": "2027-07-02T13:00:00+02:00",
+   "span": true,
+   "ends": "2027-07-25",
    "tbc": true
   },
   {
+   "s": "f1",
+   "comp": "Formula 1 · Round 10",
+   "name": "British Grand Prix",
+   "venue": "Silverstone Circuit, Silverstone",
+   "dt": "2027-07-04T16:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "13:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "17:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "13:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "17:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "16:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "golf",
+   "comp": "DP World Tour · Rolex Series → 11 Jul 2027",
+   "name": "Genesis Scottish Open",
+   "venue": "The Renaissance Club, North Berwick",
+   "dt": "2027-07-08T08:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-07-11"
+  },
+  {
    "s": "rugby",
-   "comp": "Rugby Championship · Rd 1 (expected)",
-   "name": "All Blacks v South Africa",
+   "comp": "Rugby Championship · Rd 1",
+   "name": "New Zealand v South Africa",
    "venue": "Eden Park, Auckland",
-   "dt": "2027-07-10T09:05:00+02:00",
-   "tbc": true
+   "dt": "2027-07-10T09:10:00+02:00"
   },
   {
    "s": "worlds",
@@ -841,22 +1879,406 @@
    "tbc": true
   },
   {
+   "s": "tennis",
+   "comp": "Wimbledon · Ladies' singles final",
+   "name": "Wimbledon women's final",
+   "venue": "Centre Court, London",
+   "dt": "2027-07-10T17:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 11",
+   "name": "German Grand Prix",
+   "venue": "Sachsenring, Hohenstein-Ernstthal",
+   "dt": "2027-07-11T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 11",
+   "name": "Austrian Grand Prix",
+   "venue": "Red Bull Ring, Spielberg",
+   "dt": "2027-07-11T15:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "13:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "17:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "12:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "tennis",
+   "comp": "Wimbledon · Gentlemen's singles final",
+   "name": "Wimbledon men's final",
+   "venue": "Centre Court, London",
+   "dt": "2027-07-11T17:00:00+02:00",
+   "tbc": true
+  },
+  {
    "s": "golf",
    "comp": "Major → 18 Jul 2027 · 155th Open",
    "name": "The Open Championship",
    "venue": "Old Course, St Andrews, Scotland",
    "dt": "2027-07-15T07:30:00+02:00",
-   "ends": "2027-07-18",
+   "tbc": true,
    "span": true,
+   "ends": "2027-07-18"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby Championship · Rd 2",
+   "name": "New Zealand v South Africa",
+   "venue": "One NZ Stadium (Te Kaha), Christchurch",
+   "dt": "2027-07-17T09:10:00+02:00"
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 12",
+   "name": "Czech Grand Prix",
+   "venue": "Automotodrom Brno, Brno",
+   "dt": "2027-07-18T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 12",
+   "name": "Belgian Grand Prix",
+   "venue": "Circuit de Spa-Francorchamps, Stavelot",
+   "dt": "2027-07-25T15:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "13:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "17:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "12:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby Championship · Bledisloe Cup",
+   "name": "Australia v New Zealand",
+   "venue": "MCG, Melbourne",
+   "dt": "2027-07-31T08:00:00+02:00",
    "tbc": true
   },
   {
    "s": "rugby",
-   "comp": "Rugby Championship · Rd 2 (expected)",
-   "name": "All Blacks v South Africa",
-   "venue": "One NZ Stadium (Te Kaha), Christchurch",
-   "dt": "2027-07-17T09:05:00+02:00",
+   "comp": "Rugby Championship · 31 Jul or 7 Aug · home/away order & venue tbc",
+   "name": "South Africa v Argentina (1st Test)",
+   "venue": "TBC",
+   "dt": "2027-07-31T17:10:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 13",
+   "name": "Hungarian Grand Prix",
+   "venue": "Hungaroring, Budapest",
+   "dt": "2027-08-01T15:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "13:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "17:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "12:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby Championship · Bledisloe Cup",
+   "name": "New Zealand v Australia",
+   "venue": "Eden Park, Auckland",
+   "dt": "2027-08-07T09:10:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby Championship · 31 Jul or 7 Aug · home/away order & venue tbc",
+   "name": "South Africa v Argentina (2nd Test)",
+   "venue": "TBC",
+   "dt": "2027-08-07T17:10:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "golf",
+   "comp": "FedEx Cup Playoffs · 1 → 15 Aug 2027",
+   "name": "FedEx St. Jude Championship",
+   "venue": "TPC Southwind, Memphis",
+   "dt": "2027-08-12T15:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-08-15"
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 13",
+   "name": "British Grand Prix",
+   "venue": "Silverstone Circuit, Silverstone",
+   "dt": "2027-08-15T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "11:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "golf",
+   "comp": "FedEx Cup Playoffs · 2 → 22 Aug 2027",
+   "name": "BMW Championship",
+   "venue": "Liberty National GC, Jersey City",
+   "dt": "2027-08-19T14:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-08-22"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby Championship · Aug, date & venue tbc",
+   "name": "South Africa v Australia (1st Test)",
+   "venue": "TBC, South Africa",
+   "dt": "2027-08-21T17:10:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "golf",
+   "comp": "FedEx Cup Playoffs · Final → 29 Aug 2027",
+   "name": "Tour Championship",
+   "venue": "East Lake GC, Atlanta",
+   "dt": "2027-08-26T18:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-08-29"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby Championship · Aug, date & venue tbc · 100th Bok–Wallaby Test",
+   "name": "South Africa v Australia (2nd Test)",
+   "venue": "TBC, South Africa",
+   "dt": "2027-08-28T17:10:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cycling",
+   "comp": "UCI Road World Championships · Men's RR 29 Aug, Women's RR 5 Sep → 5 Sep",
+   "name": "UCI Road World Championships",
+   "venue": "Sallanches & Lake Annecy, Haute-Savoie, France",
+   "dt": "2027-08-29T10:00:00+02:00",
+   "span": true,
+   "ends": "2027-09-05",
+   "tbc": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 14",
+   "name": "Austrian Grand Prix",
+   "venue": "Red Bull Ring, Spielberg",
+   "dt": "2027-08-29T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "tennis",
+   "comp": "Grand Slam → 12 Sep 2027",
+   "name": "US Open 2027",
+   "venue": "USTA Billie Jean King National Tennis Center, New York",
+   "dt": "2027-08-29T17:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-09-12"
+  },
+  {
+   "s": "cycling",
+   "comp": "Vuelta a España · Grand Tour → 26 Sep",
+   "name": "Vuelta a España",
+   "venue": "Santiago de Compostela → Madrid, Spain",
+   "dt": "2027-09-04T13:00:00+02:00",
+   "span": true,
+   "ends": "2027-09-26",
+   "tbc": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 14",
+   "name": "Italian Grand Prix",
+   "venue": "Autodromo Nazionale Monza, Monza",
+   "dt": "2027-09-05T15:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "12:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "16:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "12:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "worlds",
@@ -868,49 +2290,288 @@
    "span": true
   },
   {
+   "s": "tennis",
+   "comp": "US Open · Women's singles final",
+   "name": "US Open women's final",
+   "venue": "Arthur Ashe Stadium, New York",
+   "dt": "2027-09-11T22:00:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 15",
+   "name": "San Marino Grand Prix",
+   "venue": "Misano World Circuit Marco Simoncelli, Misano Adriatico",
+   "dt": "2027-09-12T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 15",
+   "name": "Spanish Grand Prix",
+   "venue": "Madring, Madrid",
+   "dt": "2027-09-12T15:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "13:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "17:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "12:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "tennis",
+   "comp": "US Open · Men's singles final",
+   "name": "US Open men's final",
+   "venue": "Arthur Ashe Stadium, New York",
+   "dt": "2027-09-12T20:00:00+02:00",
+   "tbc": true
+  },
+  {
    "s": "golf",
    "comp": "Team · 100th anniversary → 19 Sep 2027",
    "name": "Ryder Cup",
    "venue": "Adare Manor, County Limerick, Ireland",
    "dt": "2027-09-17T09:00:00+02:00",
-   "ends": "2027-09-19",
+   "tbc": true,
    "span": true,
-   "tbc": true
+   "ends": "2027-09-19"
   },
   {
    "s": "rugby",
    "comp": "Rugby World Cup warm-up",
    "name": "Fiji v South Africa",
-   "venue": "Polytec Stadium, Gosford",
+   "venue": "polytec Stadium, Gosford",
    "dt": "2027-09-18T10:00:00+02:00"
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 16",
+   "name": "Aragon Grand Prix",
+   "venue": "MotorLand Aragón, Alcañiz",
+   "dt": "2027-09-19T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "10:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "golf",
+   "comp": "DP World Tour · Rolex Series → 26 Sep 2027",
+   "name": "BMW PGA Championship",
+   "venue": "Wentworth Club, Virginia Water",
+   "dt": "2027-09-23T08:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-09-26"
+  },
+  {
+   "s": "tennis",
+   "comp": "Laver Cup · 10th edition → 26 Sep 2027",
+   "name": "Laver Cup 2027",
+   "venue": "Intuit Dome, Inglewood (Los Angeles)",
+   "dt": "2027-09-24T22:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-09-26"
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 16",
+   "name": "Azerbaijan Grand Prix",
+   "venue": "Baku City Circuit, Baku",
+   "dt": "2027-09-26T13:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "10:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "14:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "10:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "14:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "13:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "rugby",
    "comp": "Rugby World Cup · Opening match",
    "name": "Australia v Hong Kong China",
-   "venue": "Perth Stadium",
+   "venue": "Perth Stadium, Perth",
    "dt": "2027-10-01T12:45:00+02:00"
   },
   {
    "s": "cricket",
-   "comp": "ICC Cricket World Cup → 21 Nov",
+   "comp": "ICC Cricket World Cup → 21 Nov 2027",
    "name": "Cricket World Cup 2027",
    "venue": "South Africa · Zimbabwe · Namibia",
    "dt": "2027-10-02T10:30:00+02:00",
-   "ends": "2027-11-21",
+   "tbc": true,
    "span": true,
-   "tbc": true
+   "ends": "2027-11-21"
   },
   {
    "s": "rugby",
    "comp": "Rugby World Cup · Pool B",
    "name": "South Africa v Italy",
-   "venue": "Adelaide Oval",
+   "venue": "Adelaide Oval, Adelaide",
    "dt": "2027-10-03T05:45:00+02:00"
   },
   {
+   "s": "f1",
+   "comp": "Formula 1 · Round 17",
+   "name": "Turkish Grand Prix",
+   "venue": "Istanbul Park, Istanbul",
+   "dt": "2027-10-03T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "12:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "16:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "11:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 17",
+   "name": "Portuguese Grand Prix",
+   "venue": "Algarve International Circuit, Portimão",
+   "dt": "2027-10-03T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "11:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
    "s": "cricket",
-   "comp": "Cricket World Cup · Group stage",
+   "comp": "Cricket World Cup · Group A · Opening group match",
+   "name": "Australia v India",
+   "venue": "Newlands, Cape Town",
+   "dt": "2027-10-07T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Group B",
    "name": "South Africa v New Zealand",
    "venue": "Newlands, Cape Town",
    "dt": "2027-10-09T10:30:00+02:00",
@@ -920,33 +2581,431 @@
    "s": "rugby",
    "comp": "Rugby World Cup · Pool B",
    "name": "South Africa v Georgia",
-   "venue": "Brisbane Stadium",
+   "venue": "Brisbane Stadium, Brisbane",
    "dt": "2027-10-10T08:45:00+02:00"
   },
   {
+   "s": "cycling",
+   "comp": "Cycling · Monument",
+   "name": "Il Lombardia",
+   "venue": "Lombardy (Como), Italy",
+   "dt": "2027-10-10T10:00:00+02:00",
+   "tbc": true
+  },
+  {
    "s": "cricket",
-   "comp": "Cricket World Cup · Group stage",
+   "comp": "Cricket World Cup · Group A",
    "name": "India v Pakistan",
    "venue": "Wanderers, Johannesburg",
    "dt": "2027-10-10T10:30:00+02:00",
    "tbc": true
   },
   {
-   "s": "rugby",
-   "comp": "Rugby World Cup · Pool B",
-   "name": "South Africa v Romania",
-   "venue": "Perth Stadium",
-   "dt": "2027-10-17T13:15:00+02:00"
+   "s": "f1",
+   "comp": "Formula 1 · Round 18",
+   "name": "Singapore Grand Prix",
+   "venue": "Marina Bay Street Circuit, Singapore",
+   "dt": "2027-10-10T14:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "11:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "15:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "11:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "15:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "14:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Group B",
+   "name": "South Africa v Qualifier B",
+   "venue": "Boland Park, Paarl",
+   "dt": "2027-10-13T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Group B",
+   "name": "South Africa v England",
+   "venue": "St George's Park, Gqeberha",
+   "dt": "2027-10-16T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 18",
+   "name": "Japanese Grand Prix",
+   "venue": "Mobility Resort Motegi, Motegi",
+   "dt": "2027-10-17T07:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "03:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "08:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "07:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "rugby",
-   "comp": "Rugby World Cup · Semi-finals → 6 Nov",
-   "name": "RWC Semi-finals",
-   "venue": "Stadium Australia, Sydney",
-   "dt": "2027-11-05T11:00:00+02:00",
-   "ends": "2027-11-06",
-   "span": true,
+   "comp": "Rugby World Cup · Pool B",
+   "name": "South Africa v Romania",
+   "venue": "Perth Stadium, Perth",
+   "dt": "2027-10-17T13:15:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Group B",
+   "name": "South Africa v Bangladesh",
+   "venue": "Kingsmead, Durban",
+   "dt": "2027-10-19T10:30:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Group B",
+   "name": "South Africa v Sri Lanka",
+   "venue": "Wanderers, Johannesburg",
+   "dt": "2027-10-22T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Round of 16 · Boks if they win Pool B (runner-up: 24 Oct, same time/venue)",
+   "name": "Pool B winner v 3rd D/E/F",
+   "venue": "Perth Stadium, Perth",
+   "dt": "2027-10-23T12:45:00+02:00"
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 19",
+   "name": "Malaysian Grand Prix",
+   "venue": "Sepang International Circuit, Sepang",
+   "dt": "2027-10-24T09:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "04:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "09:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "09:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 19",
+   "name": "United States Grand Prix",
+   "venue": "Circuit of the Americas, Austin",
+   "dt": "2027-10-24T22:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "19:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "23:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "19:00"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "23:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "22:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Super 7 (if SA qualify; opponent by seeding)",
+   "name": "South Africa v England",
+   "venue": "SuperSport Park, Centurion",
+   "dt": "2027-10-27T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · QF 1 · Boks' path if Pool B winners",
+   "name": "QF: W R16-2 v W R16-4",
+   "venue": "Stadium Australia, Sydney",
+   "dt": "2027-10-30T07:45:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · QF 2",
+   "name": "QF: W R16-1 v W R16-3",
+   "venue": "Brisbane Stadium, Brisbane",
+   "dt": "2027-10-30T10:45:00+02:00"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · QF 3",
+   "name": "QF: W R16-5 v W R16-6",
+   "venue": "Brisbane Stadium, Brisbane",
+   "dt": "2027-10-31T08:00:00+02:00"
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 20",
+   "name": "Indonesian Grand Prix",
+   "venue": "Pertamina Mandalika Circuit, Lombok",
+   "dt": "2027-10-31T09:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "04:55",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "09:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "09:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Super 7 (if SA qualify; opponent by seeding)",
+   "name": "South Africa v India",
+   "venue": "Wanderers, Johannesburg",
+   "dt": "2027-10-31T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · QF 4",
+   "name": "QF: W R16-7 v W R16-8",
+   "venue": "Stadium Australia, Sydney",
+   "dt": "2027-10-31T11:00:00+02:00"
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 20",
+   "name": "Mexico City Grand Prix",
+   "venue": "Autódromo Hermanos Rodríguez, Mexico City",
+   "dt": "2027-10-31T22:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "20:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Sat",
+     "time": "00:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "19:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "23:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "22:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Super 7 (if SA qualify; opponent by seeding)",
+   "name": "South Africa v Pakistan",
+   "venue": "Kingsmead, Durban",
+   "dt": "2027-11-03T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "golf",
+   "comp": "DP World Tour · Rolex Series · Play-offs → 7 Nov 2027",
+   "name": "Abu Dhabi Championship",
+   "venue": "Yas Links, Abu Dhabi",
+   "dt": "2027-11-04T05:30:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-11-07"
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Semi-final 1",
+   "name": "RWC Semi-final: W QF1 v W QF2",
+   "venue": "Stadium Australia, Sydney",
+   "dt": "2027-11-05T11:00:00+02:00"
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Super 7 (if SA qualify; opponent by seeding)",
+   "name": "South Africa v Sri Lanka",
+   "venue": "Mangaung Oval, Bloemfontein",
+   "dt": "2027-11-06T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Semi-final 2",
+   "name": "RWC Semi-final: W QF3 v W QF4",
+   "venue": "Stadium Australia, Sydney",
+   "dt": "2027-11-06T11:00:00+02:00"
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 21",
+   "name": "São Paulo Grand Prix",
+   "venue": "Interlagos, São Paulo",
+   "dt": "2027-11-07T19:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "16:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "20:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "20:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "19:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Super 7 (if SA qualify; opponent by seeding)",
+   "name": "South Africa v Australia",
+   "venue": "St George's Park, Gqeberha",
+   "dt": "2027-11-09T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "tennis",
+   "comp": "WTA Finals → 14 Nov 2027",
+   "name": "WTA Finals 2027",
+   "venue": "Spectrum Center, Charlotte",
+   "dt": "2027-11-10T19:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-11-14"
+  },
+  {
+   "s": "golf",
+   "comp": "DP World Tour · Rolex Series · Finale → 14 Nov 2027",
+   "name": "DP World Tour Championship",
+   "venue": "Jumeirah Golf Estates (Earth Course), Dubai",
+   "dt": "2027-11-11T06:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-11-14"
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Super 7 (if SA qualify; opponent by seeding)",
+   "name": "South Africa v New Zealand",
+   "venue": "Newlands, Cape Town",
+   "dt": "2027-11-12T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "rugby",
+   "comp": "Rugby World Cup · Bronze final",
+   "name": "RWC Bronze Final",
+   "venue": "Stadium Australia, Sydney",
+   "dt": "2027-11-12T10:45:00+02:00"
   },
   {
    "s": "rugby",
@@ -956,12 +3015,219 @@
    "dt": "2027-11-13T11:00:00+02:00"
   },
   {
+   "s": "motogp",
+   "comp": "MotoGP · Round 21",
+   "name": "Australian Grand Prix",
+   "venue": "Adelaide street circuit, Adelaide",
+   "dt": "2027-11-14T05:30:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "02:20",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "06:30",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "05:30",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "tennis",
+   "comp": "ATP Finals → 21 Nov 2027 (end date tbc)",
+   "name": "Nitto ATP Finals 2027",
+   "venue": "Inalpi Arena, Turin",
+   "dt": "2027-11-14T12:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-11-21"
+  },
+  {
    "s": "cricket",
-   "comp": "Cricket World Cup · Final",
+   "comp": "Cricket World Cup · Semi-final 1 → reserve day 18 Nov",
+   "name": "1st v 4th (Super 7)",
+   "venue": "Newlands, Cape Town",
+   "dt": "2027-11-17T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Semi-final 2 → reserve day 19 Nov",
+   "name": "2nd v 3rd (Super 7)",
+   "venue": "SuperSport Park, Centurion",
+   "dt": "2027-11-18T10:30:00+02:00",
+   "tbc": true
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 22 · Sat-night race (Sun morning SAST)",
+   "name": "Las Vegas Grand Prix",
+   "venue": "Las Vegas Strip Circuit, Las Vegas",
+   "dt": "2027-11-21T06:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "02:30"
+    },
+    {
+     "nm": "Practice 2",
+     "day": "Fri",
+     "time": "06:00"
+    },
+    {
+     "nm": "Practice 3",
+     "day": "Sat",
+     "time": "02:30"
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "06:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "06:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "cricket",
+   "comp": "Cricket World Cup · Final → reserve day 22 Nov",
    "name": "Cricket World Cup Final",
    "venue": "Wanderers, Johannesburg",
    "dt": "2027-11-21T10:30:00+02:00",
    "tbc": true
+  },
+  {
+   "s": "tennis",
+   "comp": "Davis Cup Final 8 → week of 22 Nov 2027 (exact days tbc)",
+   "name": "Davis Cup Finals 2027",
+   "venue": "Bologna, Italy",
+   "dt": "2027-11-23T12:00:00+02:00",
+   "tbc": true,
+   "span": true,
+   "ends": "2027-11-28"
+  },
+  {
+   "s": "motogp",
+   "comp": "MotoGP · Round 22 · Finale",
+   "name": "Valencia Grand Prix",
+   "venue": "Circuit Ricardo Tormo, Valencia",
+   "dt": "2027-11-28T15:00:00+02:00",
+   "tbc": true,
+   "sessions": [
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "11:50",
+     "key": false
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 23",
+   "name": "Qatar Grand Prix",
+   "venue": "Lusail International Circuit, Lusail",
+   "dt": "2027-12-05T18:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "15:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "19:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "20:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "18:00",
+     "key": true
+    }
+   ]
+  },
+  {
+   "s": "f1",
+   "comp": "Formula 1 · Round 24 · Finale",
+   "name": "Abu Dhabi Grand Prix",
+   "venue": "Yas Marina Circuit, Abu Dhabi",
+   "dt": "2027-12-12T15:00:00+02:00",
+   "tbc": true,
+   "sprint": true,
+   "sessions": [
+    {
+     "nm": "Practice 1",
+     "day": "Fri",
+     "time": "11:30"
+    },
+    {
+     "nm": "Sprint Qualifying",
+     "day": "Fri",
+     "time": "15:30"
+    },
+    {
+     "nm": "Sprint",
+     "day": "Sat",
+     "time": "12:00",
+     "key": false
+    },
+    {
+     "nm": "Qualifying",
+     "day": "Sat",
+     "time": "16:00",
+     "key": false
+    },
+    {
+     "nm": "Race",
+     "day": "Sun",
+     "time": "15:00",
+     "key": true
+    }
+   ]
   },
   {
    "s": "olympics",
@@ -1002,11 +3268,13 @@
   },
   {
    "s": "worlds",
-   "comp": "World Athletics Championships",
+   "comp": "World Athletics Championships → 16 Sep",
    "name": "World Athletics Championships 2029",
-   "venue": "Nairobi, Kenya · first ever in Africa",
-   "dt": "2029-09-01T12:00:00+02:00",
-   "dateTbc": true
+   "venue": "Moi International Sports Centre, Kasarani, Nairobi, Kenya · first ever in Africa",
+   "dt": "2029-09-08T09:00:00+02:00",
+   "span": true,
+   "ends": "2029-09-16",
+   "tbc": true
   },
   {
    "s": "olympics",
