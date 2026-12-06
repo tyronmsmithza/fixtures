@@ -1,0 +1,12 @@
+{
+  "appId": "za.co.tyronsmith.fixtures",
+  "appName": "Fixtures",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0c1018"
+  }
+}
