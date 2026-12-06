@@ -212,6 +212,67 @@
   @media (prefers-reduced-motion:reduce){.pulse{animation:none}.fx-more .car{transition:none}html{scroll-behavior:auto}}
   :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
+  /* ---- Personalisation: long-press, sheet, toast, ask card ---- */
+  .fx{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+  .fx.pressing{transform:scale(.985);transition:transform .45s ease}
+  .fx.muted{opacity:.45}
+  .fx-name .star{color:var(--gold);font-size:13px;margin-right:5px;vertical-align:1px}
+  .pill.hid{color:var(--muted);background:rgba(255,255,255,.06)}
+  .ab-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:0 0 38px}
+  .ab-btn svg{width:18px;height:18px}
+  .ab-right{display:flex;align-items:center;gap:12px}
+  .tip{font-size:12px;color:var(--muted-2);margin:14px 2px 0;display:flex;gap:8px;align-items:center}
+  .tip b{color:var(--muted);font-weight:600}
+  .showhid{display:block;margin:18px auto 0;font-size:13px;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+
+  .ask{margin-top:10px;border:1px solid color-mix(in srgb,var(--sc,var(--gold)) 40%,var(--line));border-radius:var(--r);padding:15px 16px;
+       background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--sc,var(--gold)) 16%,transparent),transparent 60%),var(--card)}
+  .ask .q-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)}
+  .ask .q{font-family:var(--display);font-weight:600;font-size:18px;margin:6px 0 4px;letter-spacing:-.01em}
+  .ask .q-sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .ask .q-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .qb{font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card-2);color:var(--text);cursor:pointer}
+  .qb.yes{background:var(--sc,var(--gold));color:#0a0d14;border-color:transparent}
+  .qb.ghost{background:transparent;color:var(--muted)}
+
+  .scrim{position:fixed;inset:0;background:rgba(3,5,10,.6);z-index:50;opacity:0;transition:opacity .2s;backdrop-filter:blur(2px)}
+  .scrim.on{opacity:1}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+         border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .24s cubic-bezier(.2,.8,.2,1);
+         max-height:86vh;overflow-y:auto}
+  .sheet.on{transform:none}
+  .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 12px}
+  .sh-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+  .sh-head .pill{margin-top:3px}
+  .sh-title{font-family:var(--display);font-weight:600;font-size:18px;line-height:1.2}
+  .sh-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .opt{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:13px 12px;border-radius:13px;border:none;background:transparent;cursor:pointer;color:var(--text)}
+  .opt:hover,.opt:active{background:var(--card-2)}
+  .opt .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);font-size:16px;flex:0 0 34px}
+  .opt b{display:block;font-size:14.5px;font-weight:600}
+  .opt small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+  .opt.warn b{color:#ff8b8b}
+  .sh-sec{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);margin:18px 4px 8px}
+  .pref-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line-soft)}
+  .pref-row .nm{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500}
+  .pref-row .nm i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .seg{display:flex;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:2px}
+  .seg button{border:none;background:transparent;font-size:12px;padding:6px 9px;border-radius:8px;color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--card-2);color:var(--text);font-weight:600}
+  .seg button.on.fav{color:var(--gold)}
+  .seg button.on.off{color:#ff8b8b}
+  .chips2{display:flex;flex-wrap:wrap;gap:6px;padding:2px 4px}
+  .chip2{font-size:12px;padding:5px 9px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);color:var(--muted);cursor:pointer}
+  .chip2.pos{color:var(--live)} .chip2.neg{color:#ff8b8b}
+  .chip2 .x{margin-left:6px;opacity:.7}
+  .muted-note{font-size:12.5px;color:var(--muted-2);padding:4px}
+
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:60;
+         background:#eef2fa;color:#0a0d14;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:500;display:flex;gap:14px;align-items:center;
+         box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .22s;max-width:calc(100% - 32px)}
+  .toast.on{transform:translate(-50%,0)}
+  .toast button{border:none;background:none;font-weight:700;color:#7a4d00;cursor:pointer;font-size:13.5px}
+
   /* ---- Print output ---- */
   #printArea{display:none}
   @media print{
@@ -244,16 +305,23 @@
         <div class="mark">F</div>
         <div>
           <div class="ttl">Fixtures</div>
-          <div class="st"><span class="pulse"></span>Live countdowns · SAST</div>
+          <div class="st"><span class="pulse"></span>Live · SAST</div>
         </div>
       </div>
-      <div class="clk"><b id="clock">--:--:--</b><span>Johannesburg</span></div>
+      <div class="ab-right">
+        <div class="clk"><b id="clock">--:--:--</b><span>Johannesburg</span></div>
+        <button class="ab-btn" id="prefsBtn" aria-label="My interests" title="My interests">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </button>
+      </div>
     </div>
     <nav class="filters" id="filters" aria-label="Filter by sport"></nav>
   </header>
 
   <section class="hero" id="hero" aria-live="polite"></section>
   <div class="strip" id="strip"></div>
+  <section class="ask" id="ask" hidden aria-live="polite"></section>
+  <div class="tip" id="tip"></div>
 
   <div id="list"></div>
 
@@ -378,8 +446,11 @@ function currentDayInfo(e){
 function withTs(e){ return {...e, ts:new Date(e.dt).getTime(), d:new Date(e.dt)}; }
 function upcoming(){
   return EVENTS.map(withTs)
-    .filter(e=> (activeFilter==='all' || e.s===activeFilter) && keepEvent(e))
+    .filter(e=> (activeFilter==='all' || e.s===activeFilter) && keepEvent(e) && (showHidden || visible(e)))
     .sort((a,b)=>a.ts-b.ts);
+}
+function hiddenCount(){
+  return EVENTS.map(withTs).filter(e=>(activeFilter==='all'||e.s===activeFilter) && keepEvent(e) && !visible(e)).length;
 }
 
 function countdownParts(ms){
@@ -398,7 +469,8 @@ function cdShort(ts){
 /* ---- Filters ---- */
 function renderFilters(){
   const counts={all:0};
-  EVENTS.forEach(e=>{ if(keepEvent(e)){ counts.all++; counts[e.s]=(counts[e.s]||0)+1; } });
+  EVENTS.forEach(e=>{ if(keepEvent(e) && visible(e)){ counts.all++; counts[e.s]=(counts[e.s]||0)+1; } });
+  if(activeFilter!=='all' && !counts[activeFilter]) activeFilter='all';
   let html=`<button class="chip ${activeFilter==='all'?'active':''}" data-f="all">All <span class="n">${counts.all}</span></button>`;
   for(const k in SPORTS){
     if(!counts[k]) continue;
@@ -416,7 +488,7 @@ function renderFilters(){
 function heroPick(){
   const now=Date.now();
   return EVENTS.map(withTs)
-    .filter(e=> (activeFilter==='all' || e.s===activeFilter) && keepEvent(e))
+    .filter(e=> (activeFilter==='all' || e.s===activeFilter) && keepEvent(e) && visible(e))
     .filter(e=> e.ts>now || currentDayInfo(e) || (!e.span && e.ts>now-LIVE_WINDOW))
     .sort((a,b)=>{
       // prefer events actually in progress, then soonest start
@@ -479,7 +551,7 @@ function tileItem(e){
 }
 function renderStrip(){
   const now=new Date();
-  const all=EVENTS.map(withTs).filter(e=>activeFilter==='all'||e.s===activeFilter);
+  const all=EVENTS.map(withTs).filter(e=>(activeFilter==='all'||e.s===activeFilter) && visible(e));
   const today=all.filter(e=> sameDay(e.d,now) || currentDayInfo(e)).sort((a,b)=>a.ts-b.ts);
   const {sat,sun}=comingWeekend();
   const wknd=all.filter(e=> (sameDay(e.d,sat)||sameDay(e.d,sun)) && !sameDay(e.d,now) && !currentDayInfo(e)).sort((a,b)=>a.ts-b.ts);
@@ -516,12 +588,14 @@ function fixtureRow(e){
   const cd= live ? {txt:'● Live',cls:'live'} : (e.dateTbc ? {txt:'TBC',cls:''} : cdShort(e.ts));
   const open=hasSess&&openRows.has(key);
   const comp=e.comp.replace(/\s*→.*$/,'');   // end date is already shown in the time column
-  return `<div class="fx${hasSess?' tap':''}${open?' open':''}" style="--sc:${sp.color}" data-key="${key.replace(/"/g,'&quot;')}" data-ts="${e.ts}" ${live||e.dateTbc?'data-static="1"':''}>
+  const it=interest(e);
+  ROWS[key]=e;
+  return `<div class="fx${hasSess?' tap':''}${open?' open':''}${it.hide?' muted':''}" style="--sc:${sp.color}" data-key="${key.replace(/"/g,'&quot;')}" data-ts="${e.ts}" ${live||e.dateTbc?'data-static="1"':''}>
     <div class="fx-main"${hasSess?' role="button" tabindex="0" aria-expanded="'+open+'"':''}>
       ${timeCell(e,live)}
       <div class="fx-info">
-        <div class="fx-comp"><span class="pill">${sp.label}</span><span class="cm">${comp}</span></div>
-        <div class="fx-name">${e.name}</div>
+        <div class="fx-comp"><span class="pill">${sp.label}</span>${it.hide?'<span class="pill hid">Hidden</span>':''}<span class="cm">${comp}</span></div>
+        <div class="fx-name">${it.fav?'<span class="star" title="Picked for you">★</span>':''}${e.name}</div>
         <div class="fx-venue">${e.venue}</div>
         ${live?`<div class="fx-live">▸ Day ${live.dayIdx} of ${live.total}${live.stage?' · '+live.stage.label:''}</div>`:''}
         ${hasSess?`<div class="fx-more">${e.sessions.length} sessions <span class="car">▾</span></div>`:''}
@@ -538,8 +612,11 @@ function renderSessions(e){
   return `<div class="sessions">${rows}<div class="snote">${note}</div></div>`;
 }
 
+let ROWS={};
 function renderList(){
+  ROWS={};
   const evs=upcoming();
+  if(!evs.length && hiddenCount()){ listEl.innerHTML=`<div class="empty">Everything here is hidden for you.</div><button class="showhid" id="showHid">Show ${hiddenCount()} hidden</button>`; document.getElementById('showHid').onclick=()=>{showHidden=true;renderList();}; return; }
   if(!evs.length){ listEl.innerHTML= DATA_UPDATED ? '<div class="empty">No upcoming fixtures for this sport.</div>' : '<div class="empty">Loading fixtures…</div>'; return; }
   const nowList=evs.filter(e=>currentDayInfo(e));
   const rest=evs.filter(e=>!currentDayInfo(e));
@@ -564,7 +641,11 @@ function renderList(){
     }
     html+=fixtureRow(e);
   });
+  const nh=hiddenCount();
+  if(nh) html+=`<button class="showhid" id="showHid">${showHidden?'Hide the ones you skipped':`Show ${nh} hidden for you`}</button>`;
   listEl.innerHTML=html;
+  const sh=document.getElementById('showHid'); if(sh) sh.onclick=()=>{ showHidden=!showHidden; renderList(); };
+  listEl.querySelectorAll('.fx').forEach(row=>attachLongPress(row, ()=>{ const e=ROWS[row.dataset.key]; if(e) eventSheet(e); }));
   listEl.querySelectorAll('.fx.tap').forEach(row=>{
     const main=row.querySelector('.fx-main');
     const toggle=()=>{
@@ -573,10 +654,249 @@ function renderList(){
       const o=row.classList.contains('open');
       main.setAttribute('aria-expanded',o);
       o?openRows.add(k):openRows.delete(k);
+      if(o && ROWS[k]) implicitOpen(ROWS[k]);
     };
     main.onclick=toggle;
     main.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(); } };
   });
+}
+
+/* ================= PERSONALISATION =================
+   A small, on-device interest profile (localStorage):
+   • press-and-hold a fixture → hide it, hide its sport / competition, or "more like this"
+   • every hide / like nudges scores for the sport, competition and teams involved
+   • a daily "quick question" card asks about sports & competitions it is unsure of,
+     and suggests hiding a competition once you keep skipping its games
+   • events scoring low are tucked away ("hidden for you"); high scorers get a ★
+==================================================== */
+const PROFILE_KEY='fxt-profile-v1';
+const HARD=-10, FAV=3;
+let P = loadProfile();
+let showHidden=false;
+function blankProfile(){ return {v:1,sports:{},comps:{},teams:{},hidden:{},asked:{},skips:{},lastAsk:0,launches:0,tipDone:false}; }
+function loadProfile(){ try{ const p=JSON.parse(localStorage.getItem(PROFILE_KEY)); if(p&&p.v===1) return Object.assign(blankProfile(),p); }catch{} return blankProfile(); }
+function saveProfile(){ try{ localStorage.setItem(PROFILE_KEY, JSON.stringify(P)); }catch{} }
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function bump(map,k,by,lo=-6,hi=6){ const cur=map[k]||0; if(cur<=HARD && by>0) map[k]=0; map[k]=clamp((map[k]||0)+by,lo,hi); }
+
+function compBase(e){ return e.comp.split(/\s*[·→(]\s*/)[0].trim(); }
+function compKey(e){ return e.s+':'+compBase(e).toLowerCase(); }
+function teamsOf(e){ const m=e.name.split(/\s+v\s+/i); return m.length===2 ? m.map(t=>t.trim().toLowerCase()).filter(Boolean) : []; }
+
+// interest score for one event
+function interest(e){
+  if(P.hidden[evKey(e)]) return {hide:true, why:'event', score:-99};
+  const s=P.sports[e.s]||0, c=P.comps[compKey(e)]||0;
+  if(s<=HARD) return {hide:true, why:'sport', score:-99};
+  if(c<=HARD) return {hide:true, why:'comp', score:-99};
+  const t=teamsOf(e).map(x=>P.teams[x]||0);
+  const tmax=t.length?Math.max(...t):0, tmin=t.length?Math.min(...t):0;
+  const score = s + c + (tmax>0 ? tmax : tmin);
+  return {hide: score<=-4, why: score<=-4?'learned':'', score, fav: tmax>=2 || (s+c)>=4};
+}
+const visible = e => !interest(e).hide;
+
+/* ---- actions (each returns a toast message; all undoable) ---- */
+function act(fn){ const before=JSON.stringify(P); const msg=fn(); P.tipDone=true; saveProfile(); renderAll(); toast(msg, ()=>{ P=JSON.parse(before); saveProfile(); renderAll(); }); }
+const A = {
+  hideEvent(e, likeSport){
+    P.hidden[evKey(e)]=Date.now();
+    const ck=compKey(e);
+    P.skips[ck]=(P.skips[ck]||0)+1;
+    if(likeSport){ bump(P.sports,e.s,+1); }
+    else { bump(P.comps,ck,-0.5); teamsOf(e).forEach(t=>bump(P.teams,t,-0.5)); }
+    return likeSport ? `Hidden. Still showing ${SPORTS[e.s].label}.` : 'Event hidden';
+  },
+  hideSport(e){ P.sports[e.s]=HARD; return `${SPORTS[e.s].label} hidden`; },
+  hideComp(e){ P.comps[compKey(e)]=HARD; return `${compBase(e)} hidden`; },
+  more(e){
+    bump(P.sports,e.s,+1); bump(P.comps,compKey(e),+2); teamsOf(e).forEach(t=>bump(P.teams,t,+2));
+    return 'Got it — more like this ★';
+  },
+  unhide(e){
+    delete P.hidden[evKey(e)];
+    if((P.sports[e.s]||0)<=HARD) P.sports[e.s]=0;
+    if((P.comps[compKey(e)]||0)<=HARD) P.comps[compKey(e)]=0;
+    const ck=compKey(e); if((P.comps[ck]||0)<-3) P.comps[ck]=0;
+    return 'Showing it again';
+  }
+};
+// implicit signal: opening an F1/MotoGP session list = mild interest
+function implicitOpen(e){ bump(P.sports,e.s,+0.2); bump(P.comps,compKey(e),+0.2); saveProfile(); }
+
+/* ---- long press ---- */
+let sheetOpen=false;
+function attachLongPress(row, onLong){
+  let t=null, sx=0, sy=0, fired=false;
+  const cancel=()=>{ clearTimeout(t); row.classList.remove('pressing'); };
+  row.addEventListener('pointerdown',ev=>{
+    if(ev.button>0) return;
+    fired=false; sx=ev.clientX; sy=ev.clientY; row.classList.add('pressing');
+    t=setTimeout(()=>{ fired=true; row.classList.remove('pressing'); try{navigator.vibrate&&navigator.vibrate(18);}catch{} onLong(); },480);
+  });
+  row.addEventListener('pointermove',ev=>{ if(Math.abs(ev.clientX-sx)>9||Math.abs(ev.clientY-sy)>9) cancel(); });
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>row.addEventListener(n,cancel));
+  row.addEventListener('click',ev=>{ if(fired){ ev.stopPropagation(); ev.preventDefault(); fired=false; } },true);
+  row.addEventListener('contextmenu',ev=>{ ev.preventDefault(); cancel(); if(!fired){ fired=true; onLong(); } });
+}
+
+/* ---- bottom sheet ---- */
+function openSheet(html, bind){
+  if(sheetOpen) return; sheetOpen=true;
+  const scrim=document.createElement('div'); scrim.className='scrim';
+  const sh=document.createElement('div'); sh.className='sheet'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-modal','true');
+  sh.innerHTML='<div class="grab"></div>'+html;
+  document.body.append(scrim, sh);
+  requestAnimationFrame(()=>{ scrim.classList.add('on'); sh.classList.add('on'); });
+  const close=()=>{ sheetOpen=false; scrim.classList.remove('on'); sh.classList.remove('on'); setTimeout(()=>{scrim.remove();sh.remove();},250); document.removeEventListener('keydown',esc); };
+  const esc=ev=>{ if(ev.key==='Escape') close(); };
+  document.addEventListener('keydown',esc);
+  scrim.onclick=close;
+  bind(sh, close);
+}
+function eventSheet(e){
+  const sp=SPORTS[e.s], it=interest(e), cb=compBase(e);
+  const hiddenNow = it.hide;
+  const opts = hiddenNow ? [
+      ['unhide','👁','Show this again', it.why==='sport'?`Un-hides all of ${sp.label}`: it.why==='comp'?`Un-hides all of ${cb}`:'Bring it back into your list'],
+    ] : [
+      ['more','★','More like this', `Boost ${cb}${teamsOf(e).length?' and these teams':''}`],
+      ['likeHide','🙈',`Into ${sp.label}, not this one`, 'Hide this event only — keep the sport'],
+      ['hideComp','⊘',`Not interested in ${cb}`, `Hide every ${cb} fixture`],
+      ['hideSport','✕',`Not interested in ${sp.label}`, `Hide all ${sp.label}`, 'warn'],
+    ];
+  openSheet(`
+    <div class="sh-head"><span class="pill" style="--sc:${sp.color}">${sp.label}</span>
+      <div><div class="sh-title">${e.name}</div><div class="sh-sub">${e.comp.replace(/\s*→.*$/,'')} · ${e.dateTbc?e.d.getFullYear():fmtDate(e.d)}</div></div></div>
+    ${opts.map(o=>`<button class="opt ${o[4]||''}" data-a="${o[0]}"><span class="ic">${o[1]}</span><span><b>${o[2]}</b><small>${o[3]}</small></span></button>`).join('')}
+    <button class="opt" data-a="cancel"><span class="ic">↩</span><span><b>Cancel</b></span></button>`,
+  (sh, close)=>{
+    sh.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+      const a=b.dataset.a; close();
+      if(a==='more') act(()=>A.more(e));
+      else if(a==='likeHide') act(()=>A.hideEvent(e,true));
+      else if(a==='hideComp') act(()=>A.hideComp(e));
+      else if(a==='hideSport') act(()=>A.hideSport(e));
+      else if(a==='unhide') act(()=>A.unhide(e));
+    });
+  });
+}
+
+/* ---- "My interests" panel ---- */
+function prefsSheet(){
+  const counts={}; EVENTS.forEach(e=>{ if(keepEvent(e)) counts[e.s]=(counts[e.s]||0)+1; });
+  const sportRows=Object.keys(SPORTS).filter(k=>counts[k]).map(k=>{
+    const v=P.sports[k]||0, st= v<=HARD?'off': v>=FAV?'fav':'norm';
+    return `<div class="pref-row"><span class="nm"><i style="background:${SPORTS[k].color}"></i>${SPORTS[k].label}</span>
+      <span class="seg" data-s="${k}"><button class="${st==='off'?'on off':''}" data-v="off">Hide</button><button class="${st==='norm'?'on':''}" data-v="norm">Normal</button><button class="${st==='fav'?'on fav':''}" data-v="fav">★ Fav</button></span></div>`;
+  }).join('');
+  const hidComps=Object.entries(P.comps).filter(([,v])=>v<=HARD);
+  const liked=Object.entries(P.teams).filter(([,v])=>v>=2).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  const disliked=Object.entries(P.teams).filter(([,v])=>v<=-1).sort((a,b)=>a[1]-b[1]).slice(0,12);
+  const likedComps=Object.entries(P.comps).filter(([,v])=>v>=2&&v>HARD).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const nHid=Object.keys(P.hidden).length;
+  const title=s=>s.replace(/^[a-z0-9]+:/,'').replace(/\b\w/g,c=>c.toUpperCase());
+  openSheet(`
+    <div class="sh-title" style="margin:0 4px 2px">My interests</div>
+    <div class="sh-sub" style="margin:0 4px">Learned on this phone from what you hide, like and answer. Tip: press and hold any fixture.</div>
+    <div class="sh-sec">Sports</div>${sportRows}
+    <div class="sh-sec">Hidden competitions</div>
+    ${hidComps.length?`<div class="chips2">${hidComps.map(([k])=>`<span class="chip2 neg" data-uc="${k}">${title(k)}<span class="x">✕</span></span>`).join('')}</div>`:'<div class="muted-note">None</div>'}
+    <div class="sh-sec">Learned so far</div>
+    ${(likedComps.length||liked.length||disliked.length)?`<div class="chips2">
+      ${likedComps.map(([k])=>`<span class="chip2 pos">★ ${title(k)}</span>`).join('')}
+      ${liked.map(([k])=>`<span class="chip2 pos">★ ${title(k)}</span>`).join('')}
+      ${disliked.map(([k])=>`<span class="chip2 neg" data-ut="${k}">↓ ${title(k)}<span class="x">✕</span></span>`).join('')}
+    </div>`:'<div class="muted-note">Nothing yet — hold a fixture or answer a quick question.</div>'}
+    <div class="sh-sec">Hidden events</div>
+    <div class="pref-row"><span class="nm">${nHid} hidden one by one</span>${nHid?'<button class="qb ghost" data-x="unhideAll">Show all again</button>':''}</div>
+    <div class="sh-sec"></div>
+    <button class="opt warn" data-x="reset"><span class="ic">⟲</span><span><b>Reset my profile</b><small>Forget everything learned on this phone</small></span></button>
+    <button class="opt" data-x="close"><span class="ic">↩</span><span><b>Done</b></span></button>`,
+  (sh, close)=>{
+    sh.querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      const k=seg.dataset.s, v=b.dataset.v;
+      P.sports[k]= v==='off'?HARD : v==='fav'?Math.max(FAV,P.sports[k]||0) : 0;
+      P.asked['s:'+k]=Date.now(); saveProfile(); renderAll();
+      seg.querySelectorAll('button').forEach(x=>x.className=''); b.className='on'+(v==='fav'?' fav':v==='off'?' off':'');
+    }));
+    sh.querySelectorAll('[data-uc]').forEach(c=>c.onclick=()=>{ P.comps[c.dataset.uc]=0; saveProfile(); renderAll(); c.remove(); });
+    sh.querySelectorAll('[data-ut]').forEach(c=>c.onclick=()=>{ delete P.teams[c.dataset.ut]; saveProfile(); renderAll(); c.remove(); });
+    sh.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{
+      const x=b.dataset.x;
+      if(x==='unhideAll'){ close(); act(()=>{ P.hidden={}; return 'All hidden events are back'; }); }
+      else if(x==='reset'){ close(); act(()=>{ const l=P.launches; P=blankProfile(); P.launches=l; P.lastAsk=Date.now(); return 'Profile reset'; }); }
+      else close();
+    });
+  });
+}
+
+/* ---- daily quick question ---- */
+const ASK_EVERY = 20*3600*1000;      // at most about once a day
+function pickQuestion(){
+  const up=EVENTS.map(withTs).filter(e=>keepEvent(e) && visible(e));
+  // 1) prediction: you keep skipping this competition → offer to hide it
+  const byComp={}; up.forEach(e=>{ const k=compKey(e); (byComp[k]=byComp[k]||[]).push(e); });
+  for(const [k,n] of Object.entries(P.skips).sort((a,b)=>b[1]-a[1])){
+    if(n>=2 && byComp[k] && !P.asked['c:'+k] && (P.comps[k]||0)>HARD)
+      return {type:'comp', key:k, e:byComp[k][0], n:byComp[k].length, predicted:true};
+  }
+  // 2) sports you haven't told us about, most fixtures first
+  const bySport={}; up.forEach(e=>bySport[e.s]=(bySport[e.s]||0)+1);
+  // ask about the less-covered sports first — that's where the app is least sure
+  const s=Object.keys(bySport).filter(k=>!P.asked['s:'+k] && Math.abs(P.sports[k]||0)<FAV).sort((a,b)=>bySport[a]-bySport[b])[0];
+  if(s) return {type:'sport', key:s, n:bySport[s]};
+  // 3) busy competitions inside sports you follow
+  const c=Object.entries(byComp).filter(([k,v])=>v.length>=3 && !P.asked['c:'+k] && Math.abs(P.comps[k]||0)<2).sort((a,b)=>b[1].length-a[1].length)[0];
+  if(c) return {type:'comp', key:c[0], e:c[1][0], n:c[1].length};
+  return null;
+}
+let currentQ=null;
+function renderAsk(){
+  const el=document.getElementById('ask'); if(!el) return;
+  if(!currentQ){ el.innerHTML=''; el.hidden=true; return; }
+  const q=currentQ; el.hidden=false;
+  if(q.type==='sport'){
+    const sp=SPORTS[q.key]; el.style.setProperty('--sc',sp.color);
+    el.innerHTML=`<div class="q-eyebrow">Quick question · tuning your feed</div>
+      <div class="q">Are you into ${sp.label}?</div>
+      <div class="q-sub">${q.n} upcoming fixture${q.n>1?'s':''}. Your answer shapes what the app shows you.</div>
+      <div class="q-btns"><button class="qb yes" data-r="fav">★ Love it</button><button class="qb" data-r="norm">Sometimes</button><button class="qb" data-r="off">Not for me</button><button class="qb ghost" data-r="later">Ask later</button></div>`;
+  } else {
+    const sp=SPORTS[q.e.s], cb=compBase(q.e); el.style.setProperty('--sc',sp.color);
+    el.innerHTML= q.predicted
+      ? `<div class="q-eyebrow">Spotted a pattern</div><div class="q">You keep skipping ${cb} — hide it?</div>
+         <div class="q-sub">${q.n} more ${cb} fixture${q.n>1?'s':''} coming up.</div>
+         <div class="q-btns"><button class="qb yes" data-r="off">Hide ${cb}</button><button class="qb" data-r="norm">Keep it</button><button class="qb ghost" data-r="later">Ask later</button></div>`
+      : `<div class="q-eyebrow">Quick question · ${sp.label}</div><div class="q">Keep showing ${cb}?</div>
+         <div class="q-sub">${q.n} upcoming fixtures, e.g. ${q.e.name}.</div>
+         <div class="q-btns"><button class="qb yes" data-r="fav">★ Yes, love it</button><button class="qb" data-r="norm">It's fine</button><button class="qb" data-r="off">Hide it</button><button class="qb ghost" data-r="later">Ask later</button></div>`;
+  }
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+    const r=b.dataset.r; P.lastAsk=Date.now();
+    if(r!=='later'){
+      if(q.type==='sport'){ P.asked['s:'+q.key]=Date.now(); P.sports[q.key]= r==='off'?HARD : r==='fav'?FAV : 0.5; }
+      else { P.asked['c:'+q.key]=Date.now(); P.comps[q.key]= r==='off'?HARD : r==='fav'?FAV : 0.5; }
+    }
+    currentQ=null; saveProfile(); renderAll();
+    if(r!=='later') toast(r==='off'?'Hidden — undo any time in My interests':'Thanks — noted');
+  });
+}
+function maybeAsk(){
+  // not on the very first launch; then at most about once a day
+  if(P.launches<2 || Date.now()-P.lastAsk<ASK_EVERY) return;
+  currentQ=pickQuestion(); renderAsk();
+}
+
+/* ---- toast ---- */
+let toastT=null;
+function toast(msg, undo){
+  let t=document.getElementById('toast');
+  if(!t){ t=document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+  t.innerHTML=`<span>${msg}</span>${undo?'<button>Undo</button>':''}`;
+  if(undo) t.querySelector('button').onclick=()=>{ t.classList.remove('on'); undo(); };
+  requestAnimationFrame(()=>t.classList.add('on'));
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'), 4500);
 }
 
 /* ---- Print (week / month / year) ---- */
@@ -629,7 +949,11 @@ function renderFoot(){
   const live = f.textContent.includes('live feeds on') ? ' · live feeds on' : '';
   f.textContent = `Fixtures Terminal · schedule updated ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`+live;
 }
-function renderAll(){ renderFilters(); renderHero(); renderStrip(); renderList(); renderFoot(); syncAppbarHeight(); }
+function renderTip(){
+  const t=document.getElementById('tip'); if(!t) return;
+  t.innerHTML = P.tipDone ? '' : '<span>✋</span><span><b>Tip:</b> press and hold any fixture to hide it, hide its sport, or get more like it.</span>';
+}
+function renderAll(){ renderFilters(); renderHero(); renderStrip(); renderAsk(); renderTip(); renderList(); renderFoot(); syncAppbarHeight(); }
 
 /* clock + ticking */
 function tick(){
@@ -647,11 +971,14 @@ function tick(){
 document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>doPrint(b.dataset.print));
 window.addEventListener('resize', syncAppbarHeight);
 
+P.launches=(P.launches||0)+1; saveProfile();
+document.getElementById('prefsBtn').onclick=prefsSheet;
 renderAll();
 tick();
 
 // load fixtures (bundled → cached → GitHub), then layer the live F1 / team feeds on top
 loadFixtures().then(async ()=>{
+  maybeAsk();
   if(!window.LiveData) return;
   LIVE = await LiveData.load();
   if(LIVE.length){
