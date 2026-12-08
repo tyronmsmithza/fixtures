@@ -1,12 +1,15 @@
 // Fixtures Terminal — service worker
 // Cache app shell for offline use; network-first for live API calls.
-const SHELL_CACHE = 'fixtures-shell-v6';
+const SHELL_CACHE = 'fixtures-shell-v7';
 const API_CACHE = 'fixtures-api-v1';
 const SHELL_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './live-data.js',
+  './match.js',
+  './welcome.js',
+  './setup-options.json',
   './fixtures.json',
   './icons/icon-192.png',
   './icons/icon-512.png'

@@ -1,0 +1,48 @@
+name: Email digests
+
+# Every morning at 06:30 SAST (04:30 UTC). Daily emails go every day, weekly on
+# Mondays, monthly on the 1st. Does nothing until the three secrets exist:
+# FIREBASE_SERVICE_ACCOUNT, GMAIL_USER, GMAIL_APP_PASSWORD.
+on:
+  schedule:
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+    inputs:
+      test_to:
+        description: 'Send ONE preview to this address only (leave empty for the normal run)'
+        required: false
+        default: ''
+      force:
+        description: 'Send everyone their email now, whatever the day'
+        type: boolean
+        default: false
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: scripts/digest/package-lock.json
+      - name: Install
+        working-directory: scripts/digest
+        run: npm ci --no-audit --no-fund
+      - name: Send digests
+        working-directory: scripts/digest
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TEST_TO: ${{ github.event.inputs.test_to }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: node send-digest.mjs

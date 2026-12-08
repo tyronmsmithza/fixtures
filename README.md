@@ -29,6 +29,38 @@ Pages URL (iPhone).
 
 ---
 
+## 👋 Welcome flow & email updates
+
+On first launch the app asks five quick questions, each with **Skip** and **Back**:
+name & email → sports → big events → favourite teams & players (top 20 + "anyone else") →
+email updates (daily / weekly / monthly / none). Anyone can redo it later from
+**My interests (sliders button) → Your setup**.
+
+- Choices are saved on the phone and shape the feed: ticked sports are favourites, unticked
+  ones are tucked away, and fixtures involving a followed team or big event get a ★ and
+  always show. Options live in `www/setup-options.json`; matching in `www/match.js`.
+- Name, email and picks are saved to the `fixtures_users` list in the Know-It-All Firebase
+  project (`know-it-all-5f931`), signed in as a guest. Each phone can only read and write
+  its own entry (`firebase/database.rules.json`).
+- `.github/workflows/digest.yml` runs at 06:30 SAST every day and sends each person their
+  email (`scripts/digest/send-digest.mjs`): daily → today & tomorrow, weekly → Mondays,
+  monthly → the 1st. Run it by hand from **Actions → Email digests → Run workflow**, with
+  "test_to" set to your address for a single preview.
+
+### One-time setup for emails
+1. **Database rules** — Firebase console → know-it-all-5f931 → Realtime Database → Rules:
+   paste `firebase/database.rules.json` and Publish. It contains the Know-It-All rules plus
+   the new `fixtures_users` section; keep both in step if either app changes them.
+2. **Service account** — Firebase console → Project settings → Service accounts →
+   Generate new private key. Copy the whole JSON file into a repo secret named
+   `FIREBASE_SERVICE_ACCOUNT` (Settings → Secrets and variables → Actions).
+3. **Gmail** — with 2-Step Verification on, create an app password at
+   myaccount.google.com/apppasswords. Add secrets `GMAIL_USER` (the address) and
+   `GMAIL_APP_PASSWORD` (the 16 characters).
+
+Until all three secrets exist the job runs and quietly sends nothing. People who reply
+"stop" need to be switched off by hand (set their `freq` to `none` in the database).
+
 ## 🔄 Updating fixtures
 
 - **Automatic** — F1 session times (jolpica-f1) + Liverpool / Real Madrid /

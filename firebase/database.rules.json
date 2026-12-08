@@ -1,0 +1,91 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && data.child('host').val() === auth.uid",
+        ".validate": "$code.length === 4",
+        "host": {
+          ".write": "auth != null && (!data.exists() || data.val() === auth.uid)",
+          ".validate": "newData.val() === auth.uid"
+        },
+        "st": {
+          ".write": "auth != null && newData.parent().child('host').val() === auth.uid"
+        },
+        "at": {
+          ".write": "auth != null && newData.parent().child('host').val() === auth.uid"
+        },
+        "players": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "tags": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        ".validate": "$code.length === 5 && (!newData.exists() || newData.hasChildren(['code', 'players', 'scores', 'turn', 'target']))"
+      }
+    },
+    "stats": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "fixtures_users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['v', 'email', 'freq', 'updated'])",
+        "v": {
+          ".validate": "newData.isNumber()"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 120 && newData.val().matches(/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/)"
+        },
+        "freq": {
+          ".validate": "newData.isString() && newData.val().matches(/^(daily|weekly|monthly|none)$/)"
+        },
+        "sports": {
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          }
+        },
+        "majors": {
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          }
+        },
+        "follows": {
+          "$i": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          }
+        },
+        "other": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "app": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "updated": {
+          ".validate": "newData.val() === now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
